@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Hospital Portal — MediCare Hospital{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 36px 20px;">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;">
+    <div>
+      <h1 style="color: var(--primary-dark);">{{ role | title }} Portal</h1>
+      <p style="color: var(--muted);">Protected workspace for doctors and hospital administrators.</p>
+    </div>
+    <span class="badge">Owned by Person 4 (app/admin/)</span>
+  </div>
+
+  <div class="card">
+    <h3>Role-Protected Portal Active</h3>
+    <p style="color: var(--muted); margin-top: 8px;">
+      Authentication and role-guard checks are working! Person 4 can now build:
+    </p>
+    <ul style="margin: 12px 0 0 20px; color: var(--muted);">
+      <li>Doctor patient queue &amp; appointment status updates (<code>confirmed</code> / <code>completed</code> / <code>cancelled</code>)</li>
+      <li>Doctor visit notes &amp; availability updates</li>
+      <li>Admin doctor/department management &amp; daily statistics</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

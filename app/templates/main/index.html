@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}MediCare Hospital — Book Doctor Appointments Online{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}" />
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-tag">24/7 Multi-Specialty Hospital</span>
+      <h1>Book Trusted Doctors Without Waiting in Line</h1>
+      <p>
+        Search specialists across Cardiology, Orthopedics, Pediatrics, Neurology, and more.
+        Check real-time slot availability and manage your hospital visits in one place.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-light" href="{{ url_for('doctors.list_doctors') }}">Find a Doctor</a>
+        {% if current_user %}
+          <a class="btn btn-outline btn-ghost" href="{{ url_for('appointments.patient_dashboard') }}">Go to Dashboard</a>
+        {% else %}
+          <a class="btn btn-outline btn-ghost" href="{{ url_for('auth.register') }}">Create Patient Account</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <h3>Hospital at a Glance</h3>
+      <p style="margin-bottom: 12px;">
+        Walk-in &amp; online OPD slots open daily. Emergency trauma unit operates round the clock.
+      </p>
+      <div class="stats-row">
+        <div class="stat-box">
+          <strong>{{ stats.doctors }}+</strong>
+          <span>Specialists</span>
+        </div>
+        <div class="stat-box">
+          <strong>{{ stats.departments }}</strong>
+          <span>Departments</span>
+        </div>
+        <div class="stat-box">
+          <strong>24/7</strong>
+          <span>Emergency</span>
+        </div>
+      </div>
+      {% if not db_ok %}
+        <p style="margin-top: 14px; font-size: 0.84rem; color: #fde68a;">
+          Note: Local MongoDB is currently offline. Start MongoDB and run <code>python seed.py</code> to enable login &amp; live doctor data.
+        </p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>Medical Departments</h2>
+        <p>Choose a specialty to browse qualified doctors and consultation hours.</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="{{ url_for('doctors.list_doctors') }}">View All Doctors</a>
+    </div>
+
+    <div class="dept-grid">
+      {% for dept in departments %}
+        <article class="card dept-card">
+          <div class="dept-icon">{{ dept.icon or '🏥' }}</div>
+          <h3>{{ dept.name }}</h3>
+          <p style="color: var(--muted); font-size: 0.94rem;">{{ dept.description }}</p>
+          <a href="{{ url_for('doctors.list_doctors', department=dept.name) }}" style="font-weight: 600; font-size: 0.9rem;">
+            Browse {{ dept.name }} Doctors &rarr;
+          </a>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>How Booking Works</h2>
+        <p>Four quick steps from choosing a doctor to receiving your appointment slip.</p>
+      </div>
+    </div>
+
+    <div class="steps-grid">
+      <div class="card">
+        <div class="step-num">1</div>
+        <h3>Create Account</h3>
+        <p style="color: var(--muted); font-size: 0.92rem;">Register as a patient in under a minute with your contact details.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">2</div>
+        <h3>Pick a Specialist</h3>
+        <p style="color: var(--muted); font-size: 0.92rem;">Filter doctors by department, experience, and consultation fee.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">3</div>
+        <h3>Select Time Slot</h3>
+        <p style="color: var(--muted); font-size: 0.92rem;">Pick a convenient date and open OPD time slot.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">4</div>
+        <h3>Visit Hospital</h3>
+        <p style="color: var(--muted); font-size: 0.92rem;">Show your appointment confirmation at the reception desk.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

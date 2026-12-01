@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Patient Registration — MediCare Hospital{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="card auth-card">
+    <div class="auth-header">
+      <h1>Create Patient Account</h1>
+      <p>Register once to book appointments and view your visit history.</p>
+    </div>
+
+    <form method="post" action="{{ url_for('auth.register') }}">
+      <div class="form-group">
+        <label for="full_name">Full Name *</label>
+        <input id="full_name" name="full_name" type="text" class="form-control" value="{{ form.get('full_name', '') }}" placeholder="Ananya Sharma" required />
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input id="email" name="email" type="email" class="form-control" value="{{ form.get('email', '') }}" placeholder="ananya@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input id="phone" name="phone" type="tel" class="form-control" value="{{ form.get('phone', '') }}" placeholder="9876543210" required />
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender" class="form-control">
+            <option value="">Select gender</option>
+            <option value="Female" {% if form.get('gender') == 'Female' %}selected{% endif %}>Female</option>
+            <option value="Male" {% if form.get('gender') == 'Male' %}selected{% endif %}>Male</option>
+            <option value="Other" {% if form.get('gender') == 'Other' %}selected{% endif %}>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="age">Age</label>
+          <input id="age" name="age" type="number" min="0" max="120" class="form-control" value="{{ form.get('age', '') }}" placeholder="28" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password * (min 6 characters)</label>
+        <div class="pw-wrap">
+          <input id="password" name="password" type="password" class="form-control" minlength="6" required />
+          <button type="button" class="pw-toggle" data-toggle-password="password">Show</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirm_password">Confirm Password *</label>
+        <input id="confirm_password" name="confirm_password" type="password" class="form-control" minlength="6" required />
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+    </form>
+
+    <div class="auth-footer">
+      Already registered? <a href="{{ url_for('auth.login') }}">Sign in here</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

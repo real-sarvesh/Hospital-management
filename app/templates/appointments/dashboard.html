@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}My Appointments — MediCare Hospital{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 36px 20px;">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;">
+    <div>
+      <h1 style="color: var(--primary-dark);">Patient Appointment Dashboard</h1>
+      <p style="color: var(--muted);">View upcoming visits, reschedule slots, or download your appointment slip.</p>
+    </div>
+    <span class="badge">Owned by Person 3 (app/appointments/)</span>
+  </div>
+
+  {% if appointments %}
+    <div style="display: grid; gap: 14px;">
+      {% for appt in appointments %}
+        <div class="card">
+          <h3>{{ appt.doctor_name }} ({{ appt.department }})</h3>
+          <p style="color: var(--muted);">
+            {{ appt.appointment_date }} at {{ appt.time_slot }} &mdash; Status: <strong>{{ appt.status }}</strong>
+          </p>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="card">
+      <h3>No appointments booked yet</h3>
+      <p style="color: var(--muted); margin: 8px 0 16px;">
+        Person 3 will build the slot booking, cancellation, and rescheduling flows in <code>app/appointments/</code>.
+      </p>
+      <a class="btn btn-primary btn-sm" href="{{ url_for('doctors.list_doctors') }}">Browse Doctors</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

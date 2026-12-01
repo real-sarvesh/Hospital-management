@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}MediCare Hospital{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}" />
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="{{ url_for('main.index') }}">
+        <span class="brand-badge">+</span>
+        <span>MediCare Hospital</span>
+      </a>
+
+      <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle navigation">☰</button>
+
+      <div id="navMenu" class="nav-menu">
+        <ul class="nav-links">
+          <li><a href="{{ url_for('main.index') }}">Home</a></li>
+          <li><a href="{{ url_for('doctors.list_doctors') }}">Find Doctors</a></li>
+          {% if current_user %}
+            {% if current_user.role == 'patient' %}
+              <li><a href="{{ url_for('appointments.patient_dashboard') }}">My Appointments</a></li>
+            {% elif current_user.role in ['doctor', 'admin'] %}
+              <li><a href="{{ url_for('admin.dashboard') }}">Portal</a></li>
+            {% endif %}
+          {% endif %}
+          <li><a href="{{ url_for('main.contact') }}">Emergency &amp; Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          {% if current_user %}
+            <a class="btn btn-outline btn-sm" href="{{ url_for('auth.profile') }}">
+              {{ current_user.full_name }} ({{ current_user.role }})
+            </a>
+            <form method="post" action="{{ url_for('auth.logout') }}" style="display:inline;">
+              <button type="submit" class="btn btn-primary btn-sm">Logout</button>
+            </form>
+          {% else %}
+            <a class="btn btn-outline btn-sm" href="{{ url_for('auth.login') }}">Login</a>
+            <a class="btn btn-primary btn-sm" href="{{ url_for('auth.register') }}">Register</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-stack">
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}">
+                <span>{{ message }}</span>
+                <button class="alert-close" type="button" aria-label="Close">&times;</button>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+    </div>
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>MediCare Hospital</h4>
+          <p>Trusted multi-specialty care and instant online doctor appointment booking.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <a href="{{ url_for('main.index') }}">Home</a>
+          <a href="{{ url_for('doctors.list_doctors') }}">Find a Doctor</a>
+          <a href="{{ url_for('appointments.patient_dashboard') }}">My Appointments</a>
+          <a href="{{ url_for('main.contact') }}">Emergency Info</a>
+        </div>
+        <div>
+          <h4>24/7 Emergency</h4>
+          <p>Helpline: +91 1800-102-2400</p>
+          <p>OPD Hours: Mon–Sat, 8:00 AM – 8:00 PM</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 MediCare Hospital Web Project</span>
+        <span>Built by 4-Member Team (Flask + MongoDB)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
