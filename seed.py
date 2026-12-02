@@ -3,20 +3,11 @@ Seed script for MediCare Hospital.
 Creates departments, doctors (with login accounts) and demo users.
 Run:  python seed.py
 """
-import os
 from datetime import datetime, timezone
-
-from pymongo import MongoClient
 from werkzeug.security import generate_password_hash
 
-try:
-    from dotenv import load_dotenv
-    load_dotenv()
-except ImportError:
-    pass
-
-MONGO_URI = os.environ.get("MONGO_URI", "mongodb://localhost:27017/")
-DB_NAME = os.environ.get("MONGO_DB_NAME", "medicare_hospital")
+from app import create_app
+from app.db import check_db_connection, ensure_indexes, get_db
 
 # ---------------------------------------------------------------- departments
 DEPARTMENTS = [
@@ -162,66 +153,107 @@ def make_email(name):
 
 
 def seed():
-    client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
-    client.admin.command("ping")  # fails fast if MongoDB is not running
-    db = client[DB_NAME]
-    now = datetime.now(timezone.utc)
+    app = create_app()
+    with app.app_context():
+        ok, message = check_db_connection()
+        if not ok:
+            print(f"[ERROR] {message}")
+            print("Please start your local MongoDB service and run `python seed.py` again.")
+            return
 
-    # Start fresh so re-running never creates duplicates
-    for coll in ("users", "departments", "doctors", "appointments"):
-        db[coll].delete_many({})
+        ensure_indexes()
+        db = get_db()
+        now = datetime.now(timezone.utc)
 
-    db.users.create_index("email", unique=True)
+        # Upsert departments without wiping existing collections
+        for dept in DEPARTMENTS:
+            db.departments.update_one({"slug": dept["slug"]}, {"$set": dept}, upsert=True)
 
-    # Departments
-    db.departments.insert_many(DEPARTMENTS)
+        # Demo patient + admin (preserved if already present)
+        db.users.update_one(
+            {"email": "patient@medicare.local"},
+            {
+                "$setOnInsert": {
+                    "full_name": "Ananya Sharma",
+                    "email": "patient@medicare.local",
+                    "phone": "9876543210",
+                    "password_hash": generate_password_hash("Patient@123"),
+                    "role": "patient",
+                    "gender": "Female",
+                    "age": 28,
+                    "created_at": now,
+                }
+            },
+            upsert=True,
+        )
+        db.users.update_one(
+            {"email": "admin@medicare.local"},
+            {
+                "$setOnInsert": {
+                    "full_name": "Hospital Admin",
+                    "email": "admin@medicare.local",
+                    "phone": "9876500000",
+                    "password_hash": generate_password_hash("Admin@123"),
+                    "role": "admin",
+                    "gender": "Male",
+                    "age": 40,
+                    "created_at": now,
+                }
+            },
+            upsert=True,
+        )
 
-    # Demo patient + admin
-    db.users.insert_one({
-        "full_name": "Demo Patient", "email": "patient@medicare.local", "phone": "9876543210",
-        "password_hash": generate_password_hash("Patient@123"),
-        "role": "patient", "gender": "Female", "age": 28, "created_at": now,
-    })
-    db.users.insert_one({
-        "full_name": "Hospital Admin", "email": "admin@medicare.local", "phone": "9876500000",
-        "password_hash": generate_password_hash("Admin@123"),
-        "role": "admin", "gender": "Male", "age": 40, "created_at": now,
-    })
+        # Doctors: one login account + one doctor profile each (upserted safely)
+        doctor_hash = generate_password_hash("Doctor@123")
+        phone = 9811100000
+        for (name, dept, spec, qual, exp, fee, room, bio, days, slots) in DOCTOR_ROWS:
+            phone += 1
+            email = make_email(name)
+            db.users.update_one(
+                {"email": email},
+                {
+                    "$setOnInsert": {
+                        "full_name": name,
+                        "email": email,
+                        "phone": str(phone),
+                        "password_hash": doctor_hash,
+                        "role": "doctor",
+                        "gender": "",
+                        "age": 30 + exp,
+                        "created_at": now,
+                    }
+                },
+                upsert=True,
+            )
+            user = db.users.find_one({"email": email})
+            db.doctors.update_one(
+                {"user_id": user["_id"]},
+                {
+                    "$set": {
+                        "user_id": user["_id"],
+                        "name": name,
+                        "department": dept,
+                        "specialization": spec,
+                        "qualification": qual,
+                        "experience_years": exp,
+                        "consultation_fee": fee,
+                        "room_number": room,
+                        "bio": bio,
+                        "available_days": days,
+                        "slots": slots,
+                        "is_active": True,
+                    }
+                },
+                upsert=True,
+            )
 
-    # Doctors: one login account + one doctor profile each
-    doctor_hash = generate_password_hash("Doctor@123")
-    phone = 9811100000
-    for (name, dept, spec, qual, exp, fee, room, bio, days, slots) in DOCTOR_ROWS:
-        phone += 1
-        email = make_email(name)
-        user_id = db.users.insert_one({
-            "full_name": name, "email": email, "phone": str(phone),
-            "password_hash": doctor_hash,
-            "role": "doctor", "gender": "", "age": 30 + exp, "created_at": now,
-        }).inserted_id
-
-        db.doctors.insert_one({
-            "user_id": user_id,
-            "name": name,
-            "department": dept,
-            "specialization": spec,
-            "qualification": qual,
-            "experience_years": exp,
-            "consultation_fee": fee,
-            "room_number": room,
-            "bio": bio,
-            "available_days": days,
-            "slots": slots,
-            "is_active": True,
-        })
-
-    print("Seeded local MongoDB successfully!")
-    print(f"  Departments: {db.departments.count_documents({})}")
-    print(f"  Doctors:     {db.doctors.count_documents({})}")
-    print("Demo logins:")
-    print("  Patient -> patient@medicare.local / Patient@123")
-    print("  Doctor  -> aarav.mehta@medicare.local / Doctor@123")
-    print("  Admin   -> admin@medicare.local / Admin@123")
+        print("Seeded local MongoDB successfully!")
+        print(f"  Departments: {db.departments.count_documents({})}")
+        print(f"  Doctors:     {db.doctors.count_documents({})}")
+        print("Demo logins:")
+        print("  Patient -> patient@medicare.local / Patient@123")
+        print("  Doctor  -> aarav.mehta@medicare.local / Doctor@123")
+        print("  Admin   -> admin@medicare.local / Admin@123")
 
 
 if __name__ == "__main__":

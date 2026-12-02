@@ -1,9 +1,10 @@
 
+import re
 from datetime import datetime
 
 from bson import ObjectId
 from bson.errors import InvalidId
-from flask import render_template, request, jsonify, abort, session
+from flask import render_template, request, jsonify, abort
 from pymongo.errors import PyMongoError
 
 from app.db import check_db_connection, get_db
@@ -36,13 +37,13 @@ def list_doctors():
 
             if search:
                 query["name"] = {
-                    "$regex": search,
+                    "$regex": re.escape(search),
                     "$options": "i"
                 }
 
             if department:
                 query["department"] = {
-                    "$regex": f"^{department}$",
+                    "$regex": f"^{re.escape(department)}$",
                     "$options": "i"
                 }
 
@@ -204,99 +205,7 @@ def doctor_availability(doctor_id):
 
 
 # --------------------------------------------------
-# 4. BOOK APPOINTMENT
-# --------------------------------------------------
-
-@doctors_bp.route("/<doctor_id>/book", methods=["POST"])
-def book_appointment(doctor_id):
-
-    try:
-        object_id = ObjectId(doctor_id)
-    except InvalidId:
-        return jsonify({"error": "Invalid doctor ID"}), 400
-
-    data = request.get_json(silent=True) or {}
-
-    appointment_date = data.get("date")
-    time_slot = data.get("time_slot")
-
-    if not appointment_date or not time_slot:
-        return jsonify({
-            "error": "Date and time slot are required"
-        }), 400
-
-    try:
-        date_obj = datetime.strptime(
-            appointment_date, "%Y-%m-%d"
-        ).date()
-    except ValueError:
-        return jsonify({"error": "Invalid appointment date"}), 400
-
-    # Replace patient_id with the actual session key
-    # used by your login system.
-    patient_id = session.get("patient_id")
-
-    if not patient_id:
-        return jsonify({
-            "error": "Please log in as a patient before booking"
-        }), 401
-
-    db_ok, _ = check_db_connection()
-
-    if not db_ok:
-        return jsonify({"error": "Database unavailable"}), 503
-
-    try:
-        db = get_db()
-
-        doctor = db.doctors.find_one({
-            "_id": object_id,
-            "is_active": True
-        })
-
-        if not doctor:
-            return jsonify({"error": "Doctor not found"}), 404
-
-        if time_slot not in doctor.get("slots", []):
-            return jsonify({"error": "Invalid time slot"}), 400
-
-        if date_obj.strftime("%a") not in doctor.get("available_days", []):
-            return jsonify({"error": "Doctor unavailable on this day"}), 400
-
-        # Atomically reserve the slot.
-        # Requires a unique index on doctor_id,
-        # appointment_date and time_slot for active bookings.
-        appointment = {
-            "doctor_id": object_id,
-            "patient_id": ObjectId(patient_id),
-            "appointment_date": appointment_date,
-            "time_slot": time_slot,
-            "status": "pending",
-            "created_at": datetime.utcnow()
-        }
-
-        try:
-            db.appointments.insert_one(appointment)
-
-        except PyMongoError:
-            return jsonify({
-                "error": "Unable to book appointment. Please check whether the slot is already booked."
-            }), 409
-
-        return jsonify({
-            "message": "Appointment booked successfully!",
-            "status": "pending"
-        }), 201
-
-    except InvalidId:
-        return jsonify({"error": "Invalid patient ID"}), 400
-
-    except PyMongoError:
-        return jsonify({"error": "Booking failed"}), 500
-
-
-# --------------------------------------------------
-# 5. DEPARTMENTS
+# 4. DEPARTMENTS
 # --------------------------------------------------
 
 @doctors_bp.route("/departments")
