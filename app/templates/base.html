@@ -1,56 +1,29 @@
-{% from "macros/icons.html" import ui_icon %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}Starc Hospital — Multispecialty Care &amp; Appointments{% endblock %}</title>
+  <title>{% block title %}Starc Hospital{% endblock %}</title>
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/starc-logo.svg') }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}" />
   {% block extra_css %}{% endblock %}
 </head>
 <body>
-  <div class="utility-bar">
-    <div class="container utility-inner">
-      <div class="utility-group">
-        <span class="utility-item">
-          {{ ui_icon('phone') }}
-          <span>24/7 Emergency: <strong>+91 1800-102-2400</strong></span>
-        </span>
-        <span class="utility-item">
-          {{ ui_icon('clock') }}
-          <span>OPD: Mon–Sat, 8:00 AM – 8:00 PM</span>
-        </span>
-      </div>
-      <div class="utility-group">
-        <span class="utility-item">
-          {{ ui_icon('map') }}
-          <span>42 Health Avenue, Sector 7</span>
-        </span>
-        <a href="{{ url_for('main.contact') }}">Emergency &amp; Campus Info</a>
-      </div>
-    </div>
-  </div>
-
   <header class="navbar">
     <div class="container nav-inner">
       <a class="brand" href="{{ url_for('main.index') }}">
-        <img class="brand-logo" src="{{ url_for('static', filename='images/starc-logo.svg') }}" alt="Starc Hospital Emblem" />
-        <span class="brand-text">
-          <span class="brand-name">Starc Hospital</span>
-          <span class="brand-sub">Multispecialty Care</span>
-        </span>
+        <img class="brand-logo" src="{{ url_for('static', filename='images/starc-logo.svg') }}" alt="Starc Hospital" />
+        <span class="brand-name">Starc Hospital</span>
       </a>
 
       <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle navigation">&#9776;</button>
 
       <div id="navMenu" class="nav-menu">
         <ul class="nav-links">
-          <li><a href="{{ url_for('main.index') }}">Home</a></li>
-          <li><a href="{{ url_for('doctors.list_doctors') }}">Find Doctors</a></li>
+          <li><a href="{{ url_for('doctors.list_doctors') }}">Doctors</a></li>
           <li><a href="{{ url_for('doctors.list_departments') }}">Departments</a></li>
           {% if current_user %}
             {% if current_user.role == 'patient' %}
@@ -59,20 +32,18 @@
               <li><a href="{{ url_for('admin.dashboard') }}">{{ 'Doctor Portal' if current_user.role == 'doctor' else 'Admin Panel' }}</a></li>
             {% endif %}
           {% endif %}
-          <li><a href="{{ url_for('main.contact') }}">Contact</a></li>
+          <li><a href="{{ url_for('main.contact') }}">Emergency &amp; Contact</a></li>
         </ul>
 
         <div class="nav-actions">
           {% if current_user %}
-            <a class="btn btn-outline btn-sm" href="{{ url_for('auth.profile') }}">
-              {{ current_user.full_name }}
-            </a>
+            <a class="btn btn-outline btn-sm" href="{{ url_for('auth.profile') }}">{{ current_user.full_name }}</a>
             <form method="post" action="{{ url_for('auth.logout') }}" style="display:inline;">
               <button type="submit" class="btn btn-primary btn-sm">Logout</button>
             </form>
           {% else %}
-            <a class="btn btn-outline btn-sm" href="{{ url_for('auth.login') }}">Patient Portal</a>
-            <a class="btn btn-primary btn-sm" href="{{ url_for('doctors.list_doctors') }}">Book Appointment</a>
+            <a class="btn btn-outline btn-sm" href="{{ url_for('auth.login') }}">Login</a>
+            <a class="btn btn-primary btn-sm" href="{{ url_for('doctors.list_doctors') }}">Book Visit</a>
           {% endif %}
         </div>
       </div>
@@ -100,45 +71,26 @@
 
   <footer class="footer">
     <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <img src="{{ url_for('static', filename='images/starc-logo.svg') }}" alt="Starc Hospital" width="36" height="36" />
-            <h4 style="margin: 0;">Starc Hospital</h4>
+      <div class="footer-row">
+        <div class="footer-brand">
+          <img src="{{ url_for('static', filename='images/starc-logo.svg') }}" alt="Starc Hospital" width="32" height="32" />
+          <div>
+            <strong>Starc Hospital</strong>
+            <span>42 Health Avenue, Sector 7 &bull; 24/7 Emergency: +91 1800-102-2400</span>
           </div>
-          <p>Evidence-based multispecialty care, round-the-clock emergency response, and transparent outpatient scheduling.</p>
-          <p style="margin-top: 10px;">42 Health Avenue, Sector 7<br />care@starchospital.in</p>
         </div>
 
-        <div>
-          <h4>Clinical Departments</h4>
-          <a href="{{ url_for('doctors.list_doctors', department='Cardiology') }}">Cardiology</a>
-          <a href="{{ url_for('doctors.list_doctors', department='Orthopedics') }}">Orthopedics</a>
-          <a href="{{ url_for('doctors.list_doctors', department='Pediatrics') }}">Pediatrics</a>
-          <a href="{{ url_for('doctors.list_doctors', department='Neurology') }}">Neurology</a>
-          <a href="{{ url_for('doctors.list_departments') }}">All 10 Departments</a>
-        </div>
-
-        <div>
-          <h4>Patient Services</h4>
-          <a href="{{ url_for('doctors.list_doctors') }}">Find a Specialist</a>
-          <a href="{{ url_for('appointments.book_appointment') }}">Book OPD Visit</a>
-          <a href="{{ url_for('appointments.patient_dashboard') }}">My Appointments &amp; Slips</a>
-          <a href="{{ url_for('auth.login') }}">Patient &amp; Staff Login</a>
-        </div>
-
-        <div>
-          <h4>24/7 Emergency &amp; Hours</h4>
-          <p><strong>Trauma Helpline:</strong> +91 1800-102-2400</p>
-          <p><strong>Ambulance:</strong> 108 / +91 98200-11223</p>
-          <p><strong>Reception:</strong> +91 22-4090-5500</p>
-          <p><strong>OPD Hours:</strong> Mon–Sat, 8:00 AM – 8:00 PM</p>
-        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="{{ url_for('doctors.list_doctors') }}">Doctors</a>
+          <a href="{{ url_for('doctors.list_departments') }}">Departments</a>
+          <a href="{{ url_for('appointments.patient_dashboard') }}">Appointments</a>
+          <a href="{{ url_for('main.contact') }}">Contact</a>
+        </nav>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 Starc Hospital &amp; Medical Centre. All rights reserved.</span>
-        <span>NABH-Aligned Clinical Standards &bull; 24/7 Emergency Care</span>
+        <span>&copy; 2026 Starc Hospital</span>
+        <span>OPD: Mon–Sat, 8:00 AM – 8:00 PM</span>
       </div>
     </div>
   </footer>

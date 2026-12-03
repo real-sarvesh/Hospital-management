@@ -1,170 +1,108 @@
 {% extends "base.html" %}
 {% from "macros/icons.html" import dept_icon, ui_icon %}
-{% block title %}Starc Hospital — Multispecialty Care &amp; Doctor Appointments{% endblock %}
+{% block title %}Starc Hospital — Multispecialty Care &amp; Appointments{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}" />
 {% endblock %}
 
 {% block content %}
-<!-- FULL-BLEED 3-IMAGE AUTO-ROTATING HERO -->
-<section class="hero-stage" aria-label="Starc Hospital Overview">
+<!-- FULL-SCREEN 3-PHOTO AUTO-ROTATING HERO -->
+<section class="hero-stage" aria-label="Starc Hospital">
   <div class="hero-slides" id="heroSlides">
-    <div class="hero-slide active" data-caption="01 / Main Campus &amp; Emergency Entrance">
-      <img src="{{ url_for('static', filename='images/hospital-slide-1.jpg') }}" alt="Starc Hospital main entrance in afternoon daylight" />
+    <div class="hero-slide active">
+      <img src="{{ url_for('static', filename='images/hospital-slide-1.jpg') }}" alt="Starc Hospital main entrance" />
     </div>
-    <div class="hero-slide" data-caption="02 / Senior Medical Consultants on Rounds">
-      <img src="{{ url_for('static', filename='images/hospital-slide-2.jpg') }}" alt="Starc Hospital physicians reviewing patient records in clinical corridor" />
+    <div class="hero-slide">
+      <img src="{{ url_for('static', filename='images/hospital-slide-2.jpg') }}" alt="Starc Hospital physicians on rounds" />
     </div>
-    <div class="hero-slide" data-caption="03 / Outpatient Reception &amp; Care Desk">
-      <img src="{{ url_for('static', filename='images/hospital-slide-3.jpg') }}" alt="Starc Hospital outpatient reception assisting a patient" />
+    <div class="hero-slide">
+      <img src="{{ url_for('static', filename='images/hospital-slide-3.jpg') }}" alt="Starc Hospital outpatient reception" />
     </div>
   </div>
   <div class="hero-scrim" aria-hidden="true"></div>
 
   <div class="container hero-inner">
-    <div class="hero-grid-content">
-      <div class="hero-copy">
-        <span class="hero-eyebrow">Starc Hospital &middot; Sector 7 &middot; 24/7 Trauma &amp; OPD</span>
-        <h1>Clinical Precision, Guided by Human Care</h1>
-        <p>
-          Consult board-certified specialists across {{ stats.departments }} medical departments.
-          Check real-time outpatient slots and confirm your hospital visit in minutes.
-        </p>
-        <div class="hero-cta-row">
-          <a class="btn btn-primary" href="{{ url_for('doctors.list_doctors') }}">Book an Appointment</a>
-          <a class="btn btn-hero-ghost" href="{{ url_for('main.contact') }}">24/7 Emergency: +91 1800-102-2400</a>
-        </div>
-      </div>
-
-      <div class="hero-bottom-bar">
-        <div class="hero-search-panel">
-          <form method="get" action="{{ url_for('doctors.list_doctors') }}" class="hero-search-form">
-            <div class="hero-search-input">
-              {{ ui_icon('search') }}
-              <input
-                type="text"
-                name="search"
-                class="form-control"
-                placeholder="Search doctor name (e.g. Dr. Aarav Mehta)"
-                aria-label="Search doctor name"
-              />
-            </div>
-            <select name="department" class="form-control" aria-label="Select department">
-              <option value="">All Departments</option>
-              {% for dept in all_departments %}
-                <option value="{{ dept.name }}">{{ dept.name }}</option>
-              {% endfor %}
-            </select>
-            <button type="submit" class="btn btn-primary">Find Doctors</button>
-          </form>
-
-          <div class="quick-specialties">
-            <span>Popular clinics:</span>
-            <a href="{{ url_for('doctors.list_doctors', department='Cardiology') }}">Cardiology</a>
-            <a href="{{ url_for('doctors.list_doctors', department='Orthopedics') }}">Orthopedics</a>
-            <a href="{{ url_for('doctors.list_doctors', department='Pediatrics') }}">Pediatrics</a>
-            <a href="{{ url_for('doctors.list_doctors', department='Neurology') }}">Neurology</a>
-            <a href="{{ url_for('doctors.list_doctors', department='General Medicine') }}">General Medicine</a>
-          </div>
-        </div>
-
-        <div class="carousel-controls" aria-label="Hospital photo slideshow controls">
-          <span class="slide-caption" id="heroSlideCaption">01 / Main Campus &amp; Emergency Entrance</span>
-          <div class="carousel-nav">
-            <button type="button" class="carousel-btn" id="heroPrev" aria-label="Previous hospital photo">&larr;</button>
-            <div class="carousel-dots" id="heroDots">
-              <button type="button" class="carousel-dot active" data-slide="0" aria-label="Photo 1"></button>
-              <button type="button" class="carousel-dot" data-slide="1" aria-label="Photo 2"></button>
-              <button type="button" class="carousel-dot" data-slide="2" aria-label="Photo 3"></button>
-            </div>
-            <button type="button" class="carousel-btn" id="heroNext" aria-label="Next hospital photo">&rarr;</button>
-            <button type="button" class="carousel-btn" id="heroPause" aria-label="Pause slideshow">&#10074;&#10074;</button>
-          </div>
-        </div>
-      </div>
-
-      {% if not db_ok %}
-        <p style="font-size: 0.85rem; color: #fecaca;">
-          Note: Local MongoDB is offline. Start MongoDB to load live doctors and bookings.
-        </p>
-      {% endif %}
-    </div>
-  </div>
-</section>
-
-<!-- INSTITUTIONAL METRICS BAND -->
-<section class="metrics-band">
-  <div class="container metrics-grid">
-    <div class="metric-cell">
-      <strong>{{ stats.doctors }}+</strong>
-      <span>Active Medical Consultants</span>
-    </div>
-    <div class="metric-cell">
-      <strong>{{ stats.departments }}</strong>
-      <span>Specialized OPD Clinics</span>
-    </div>
-    <div class="metric-cell">
-      <strong>24 / 7</strong>
-      <span>Emergency &amp; Trauma Care</span>
-    </div>
-    <div class="metric-cell">
-      <strong>Same-Day</strong>
-      <span>Live Outpatient Slot Booking</span>
-    </div>
-  </div>
-</section>
-
-<!-- ASYMMETRICAL CLINICAL DEPARTMENTS SHOWCASE -->
-<section class="editorial-section white-bg">
-  <div class="container dept-showcase">
-    <div>
-      <span class="section-kicker">Centers of Care</span>
-      <h2 class="editorial-title">Specialized Outpatient &amp; Diagnostic Clinics</h2>
-      <p style="color: var(--muted); margin-bottom: 20px;">
-        From preventive cardiac screening and pediatric immunizations to orthopedic rehabilitation,
-        Starc Hospital brings every specialty together under coordinated clinical protocols.
+    <div class="hero-copy">
+      <h1>Clinical Precision, Guided by Human Care</h1>
+      <p>
+        Book outpatient visits with senior specialists across {{ stats.departments }} medical departments.
       </p>
-      <a class="btn btn-primary" href="{{ url_for('doctors.list_departments') }}">
-        Explore All {{ stats.departments }} Departments
-      </a>
-
-      <div class="dept-intro-photo">
-        <img src="{{ url_for('static', filename='images/hospital-slide-2.jpg') }}" alt="Starc Hospital physicians collaborating on rounds" />
-      </div>
     </div>
 
-    <div class="dept-directory-list">
-      {% for dept in departments %}
-        <article class="dept-list-item">
-          <div class="dept-icon-box">
-            {{ dept_icon(dept.slug or dept.name) }}
+    <div class="hero-bottom-bar">
+      <div class="hero-search-panel">
+        <form method="get" action="{{ url_for('doctors.list_doctors') }}" class="hero-search-form">
+          <div class="hero-search-input">
+            {{ ui_icon('search') }}
+            <input
+              type="text"
+              name="search"
+              class="form-control"
+              placeholder="Search doctor name"
+              aria-label="Search doctor name"
+            />
           </div>
+          <select name="department" class="form-control" aria-label="Select department">
+            <option value="">All Departments</option>
+            {% for dept in all_departments %}
+              <option value="{{ dept.name }}">{{ dept.name }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="btn btn-primary">Find Doctors</button>
+        </form>
+      </div>
+
+      <div class="carousel-dots" id="heroDots" aria-label="Hospital photos">
+        <button type="button" class="carousel-dot active" data-slide="0" aria-label="Photo 1"></button>
+        <button type="button" class="carousel-dot" data-slide="1" aria-label="Photo 2"></button>
+        <button type="button" class="carousel-dot" data-slide="2" aria-label="Photo 3"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPARTMENTS (SPACIOUS 3-COLUMN GRID) -->
+<section class="air-section white-band">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">Departments</span>
+        <h2 class="editorial-title">Specialized Clinical Care</h2>
+      </div>
+      <a class="btn btn-outline btn-sm" href="{{ url_for('doctors.list_departments') }}">
+        All {{ stats.departments }} Departments
+      </a>
+    </div>
+
+    <div class="dept-grid">
+      {% for dept in departments %}
+        <article class="dept-card">
+          <div class="dept-icon-box">{{ dept_icon(dept.slug or dept.name) }}</div>
           <h3>{{ dept.name }}</h3>
           <p>{{ dept.description }}</p>
-          <a href="{{ url_for('doctors.list_doctors', department=dept.name) }}">
-            View {{ dept.name }} Doctors &rarr;
-          </a>
+          <a href="{{ url_for('doctors.list_doctors', department=dept.name) }}">View Specialists &rarr;</a>
         </article>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<!-- SENIOR CONSULTANTS PORTRAIT GRID -->
+<!-- FEATURED CONSULTANTS (3 SPACIOUS CARDS) -->
 {% if featured_doctors %}
-<section class="editorial-section">
+<section class="air-section">
   <div class="container">
-    <div class="section-head-row">
+    <div class="section-head">
       <div>
         <span class="section-kicker">Medical Faculty</span>
-        <h2 class="editorial-title" style="margin-bottom: 4px;">Senior Consultants</h2>
-        <p style="color: var(--muted);">Transparent credentials, OPD room locations, and real-time slot selection.</p>
+        <h2 class="editorial-title">Senior Consultants</h2>
       </div>
-      <a class="btn btn-outline" href="{{ url_for('doctors.list_doctors') }}">View All {{ stats.doctors }} Doctors</a>
+      <a class="btn btn-outline btn-sm" href="{{ url_for('doctors.list_doctors') }}">
+        Browse All {{ stats.doctors }} Doctors
+      </a>
     </div>
 
     <div class="consultants-grid">
-      {% for doc in featured_doctors %}
+      {% for doc in featured_doctors[:3] %}
         <article class="consultant-card">
           <div class="consultant-photo-wrap">
             <img src="{{ doctor_photo_url(doc.name) }}" alt="{{ doc.name }}" />
@@ -172,15 +110,13 @@
           <div class="consultant-body">
             <span class="consultant-dept">{{ doc.department }}</span>
             <h3>{{ doc.name }}</h3>
-            <p class="consultant-spec">{{ doc.specialization }}</p>
-            <div class="consultant-meta">
-              {{ doc.qualification }} &bull; {{ doc.experience_years }} yrs exp<br />
-              OPD Fee: <strong>₹{{ doc.consultation_fee }}</strong> &bull; Room {{ doc.room_number }}
-            </div>
-            <div class="consultant-actions">
-              <a class="btn btn-outline btn-sm" href="{{ url_for('doctors.doctor_detail', doctor_id=doc._id) }}">Check Slots</a>
+            <p class="consultant-spec">{{ doc.specialization }} &bull; {{ doc.experience_years }} yrs exp</p>
+            <div class="consultant-footer">
+              <span class="consultant-fee">OPD <strong>₹{{ doc.consultation_fee }}</strong></span>
               {% if not current_user or current_user.role == 'patient' %}
-                <a class="btn btn-primary btn-sm" href="{{ url_for('appointments.book_appointment', doctor_id=doc._id) }}">Book</a>
+                <a class="btn btn-primary btn-sm" href="{{ url_for('appointments.book_appointment', doctor_id=doc._id) }}">Book Visit</a>
+              {% else %}
+                <a class="btn btn-outline btn-sm" href="{{ url_for('doctors.doctor_detail', doctor_id=doc._id) }}">View Slots</a>
               {% endif %}
             </div>
           </div>
@@ -191,35 +127,15 @@
 </section>
 {% endif %}
 
-<!-- PATIENT EXPERIENCE & VISITOR STANDARDS -->
-<section class="editorial-section white-bg">
-  <div class="container visit-split">
-    <div class="visit-photo-frame">
-      <img src="{{ url_for('static', filename='images/hospital-slide-3.jpg') }}" alt="Outpatient care coordinator assisting a patient at Starc Hospital" />
-    </div>
-
-    <div>
-      <span class="section-kicker">Patient Information</span>
-      <h2 class="editorial-title">Preparing for Your Visit at Starc Hospital</h2>
-      <p style="color: var(--muted); margin-bottom: 22px;">
-        Every outpatient appointment generates a printable confirmation slip, and post-consultation
-        visit notes are saved directly to your patient account.
-      </p>
-
-      <div class="faq-list">
-        <div class="faq-row">
-          <h3>Arrival &amp; OPD Check-In</h3>
-          <p>Arrive 15 minutes before your confirmed slot with your digital or printed appointment slip and photo ID.</p>
-        </div>
-        <div class="faq-row">
-          <h3>Rescheduling or Cancelling an Appointment</h3>
-          <p>Sign in to My Appointments to move your visit to another open slot or cancel anytime without calling reception.</p>
-        </div>
-        <div class="faq-row">
-          <h3>24/7 Emergency &amp; Trauma Care</h3>
-          <p>For urgent medical emergencies, visit Gate 1 Ground Floor Emergency Wing directly or call +91 1800-102-2400.</p>
-        </div>
+<!-- QUIET EMERGENCY BAND -->
+<section class="emergency-band">
+  <div class="container">
+    <div class="emergency-card">
+      <div>
+        <h2>24/7 Emergency &amp; Trauma Care</h2>
+        <p>Urgent medical helpline: <strong>+91 1800-102-2400</strong> &bull; Gate 1, 42 Health Avenue, Sector 7</p>
       </div>
+      <a class="btn btn-outline" href="{{ url_for('main.contact') }}">Campus &amp; Hours</a>
     </div>
   </div>
 </section>
@@ -228,46 +144,27 @@
 document.addEventListener("DOMContentLoaded", function () {
   const slides = Array.from(document.querySelectorAll("#heroSlides .hero-slide"));
   const dots = Array.from(document.querySelectorAll("#heroDots .carousel-dot"));
-  const captionEl = document.getElementById("heroSlideCaption");
-  const prevBtn = document.getElementById("heroPrev");
-  const nextBtn = document.getElementById("heroNext");
-  const pauseBtn = document.getElementById("heroPause");
   if (!slides.length) return;
 
   let index = 0;
-  let paused = false;
   let timer = null;
 
   function showSlide(nextIdx) {
     index = (nextIdx + slides.length) % slides.length;
     slides.forEach((s, i) => s.classList.toggle("active", i === index));
     dots.forEach((d, i) => d.classList.toggle("active", i === index));
-    if (captionEl) {
-      captionEl.textContent = slides[index].getAttribute("data-caption") || "";
-    }
   }
 
   function startAuto() {
     if (timer) clearInterval(timer);
-    if (!paused) {
-      timer = setInterval(() => showSlide(index + 1), 5500);
-    }
+    timer = setInterval(() => showSlide(index + 1), 5000);
   }
 
-  prevBtn?.addEventListener("click", () => { showSlide(index - 1); startAuto(); });
-  nextBtn?.addEventListener("click", () => { showSlide(index + 1); startAuto(); });
   dots.forEach((dot) => {
     dot.addEventListener("click", () => {
       showSlide(Number(dot.getAttribute("data-slide") || 0));
       startAuto();
     });
-  });
-
-  pauseBtn?.addEventListener("click", () => {
-    paused = !paused;
-    pauseBtn.innerHTML = paused ? "&#9654;" : "&#10074;&#10074;";
-    pauseBtn.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
-    startAuto();
   });
 
   startAuto();
