@@ -1,79 +1,69 @@
 {% extends "base.html" %}
 {% block title %}{{ doctor.name }} — Starc Hospital{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/doctors.css') }}" />
+{% endblock %}
 
 {% block content %}
-<div class="container" style="padding: 36px 20px;">
-  <div style="margin-bottom: 20px;">
+<div class="container page-shell">
+  <div style="margin-bottom: 18px;">
     <a href="{{ url_for('doctors.list_doctors') }}">&larr; Back to Find Doctors</a>
   </div>
 
-  <div class="card" style="margin-bottom: 24px;">
-    <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-      <img class="doc-photo doc-photo-lg" src="{{ doctor_photo_url(doctor.name) }}" alt="{{ doctor.name }}" />
-      <div>
-        <span class="badge">{{ doctor.department }}</span>
-        <h1 style="color: var(--primary-dark); font-size: 1.65rem; margin-top: 6px;">{{ doctor.name }}</h1>
-        <p style="color: var(--muted);">{{ doctor.specialization }}</p>
+  <div class="detail-layout">
+    <div class="card">
+      <div class="detail-profile-head">
+        <img class="doc-photo doc-photo-lg" src="{{ doctor_photo_url(doctor.name) }}" alt="{{ doctor.name }}" />
+        <div>
+          <span class="badge">{{ doctor.department }}</span>
+          <h1 style="font-family: 'Newsreader', Georgia, serif; font-size: 1.7rem; font-weight: 500; margin-top: 6px;">{{ doctor.name }}</h1>
+          <p style="color: var(--muted);">{{ doctor.specialization }}</p>
+        </div>
       </div>
+
+      <div class="detail-stats">
+        <div><small>Qualification</small><strong>{{ doctor.qualification }}</strong></div>
+        <div><small>Experience</small><strong>{{ doctor.experience_years }} years</strong></div>
+        <div><small>Consultation Fee</small><strong>₹{{ doctor.consultation_fee }}</strong></div>
+        <div><small>OPD Clinic Room</small><strong>{{ doctor.room_number }}</strong></div>
+      </div>
+
+      <h3 style="font-size: 0.98rem;">Clinical Profile</h3>
+      <p style="color: var(--muted); font-size: 0.92rem; margin-top: 6px;">
+        {{ doctor.bio or "Consultant at Starc Hospital Outpatient Services." }}
+      </p>
+
+      <h3 style="font-size: 0.98rem; margin-top: 18px;">OPD Schedule Days</h3>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;">
+        {% for day in doctor.available_days %}
+          <span class="badge">{{ day }}</span>
+        {% endfor %}
+      </div>
+
+      {% if not current_user or current_user.role == 'patient' %}
+        <div style="margin-top: 22px;">
+          <a href="{{ url_for('appointments.book_appointment', doctor_id=doctor._id) }}" class="btn btn-primary">
+            Book Appointment with {{ doctor.name }}
+          </a>
+        </div>
+      {% endif %}
     </div>
 
-    <hr style="margin: 18px 0; border: 0; border-top: 1px solid var(--border);" />
+    <div class="card">
+      <span class="page-kicker">Real-Time Schedule</span>
+      <h2 style="font-family: 'Newsreader', Georgia, serif; font-size: 1.4rem; font-weight: 500;">Live OPD Slot Availability</h2>
+      <p style="color: var(--muted); font-size: 0.9rem; margin: 6px 0 18px;">
+        Pick a date to see open slots. Click any time slot to book immediately.
+      </p>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
-      <div>
-        <strong style="font-size: 0.85rem; color: var(--muted);">Qualification</strong>
-        <p>{{ doctor.qualification }}</p>
+      <div class="form-group">
+        <label for="appointment-date">Appointment Date</label>
+        <input type="date" id="appointment-date" class="form-control" required />
       </div>
-      <div>
-        <strong style="font-size: 0.85rem; color: var(--muted);">Experience</strong>
-        <p>{{ doctor.experience_years }} years</p>
-      </div>
-      <div>
-        <strong style="font-size: 0.85rem; color: var(--muted);">Consultation Fee</strong>
-        <p>₹{{ doctor.consultation_fee }}</p>
-      </div>
-      <div>
-        <strong style="font-size: 0.85rem; color: var(--muted);">OPD Clinic Room</strong>
-        <p>{{ doctor.room_number }}</p>
-      </div>
+
+      <div id="availability-message" role="status" aria-live="polite" style="color: var(--muted); font-size: 0.9rem; font-weight: 500;"></div>
+      <div id="available-slots" class="slot-pills"></div>
     </div>
-
-    <hr style="margin: 18px 0; border: 0; border-top: 1px solid var(--border);" />
-
-    <h3 style="font-size: 1.02rem; color: var(--primary-dark);">Clinical Profile</h3>
-    <p style="color: var(--muted); margin-top: 6px;">
-      {{ doctor.bio or "Consultant at Starc Hospital Outpatient Services." }}
-    </p>
-
-    <h3 style="font-size: 1.02rem; color: var(--primary-dark); margin-top: 18px;">OPD Schedule Days</h3>
-    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
-      {% for day in doctor.available_days %}
-        <span class="badge">{{ day }}</span>
-      {% endfor %}
-    </div>
-
-    {% if not current_user or current_user.role == 'patient' %}
-      <div style="margin-top: 22px;">
-        <a href="{{ url_for('appointments.book_appointment', doctor_id=doctor._id) }}" class="btn btn-primary">
-          Book Appointment with {{ doctor.name }}
-        </a>
-      </div>
-    {% endif %}
-  </div>
-
-  <div class="card">
-    <h2 style="color: var(--primary-dark); font-size: 1.3rem;">Live OPD Slot Availability</h2>
-    <p style="color: var(--muted); margin: 6px 0 18px;">
-      Select a date to view open slots. Click any available time slot to continue straight to booking.
-    </p>
-
-    <div style="max-width: 340px;">
-      <label for="appointment-date" style="display:block; font-weight:600; font-size:0.9rem;">Select Appointment Date</label>
-      <input type="date" id="appointment-date" class="form-control" required style="margin-top: 8px;" />
-    </div>
-
-    <div id="availability-message" role="status" aria-live="polite" style="margin-top: 18px; color: var(--muted); font-weight: 500;"></div>
-    <div id="available-slots" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;"></div>
   </div>
 </div>
 
@@ -112,9 +102,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const response = await fetch(availabilityUrl + "?date=" + encodeURIComponent(selectedDate));
       const data = await response.json();
 
-      if (!response.ok) {
-        throw new Error(data.error || "Unable to fetch availability.");
-      }
+      if (!response.ok) throw new Error(data.error || "Unable to fetch availability.");
       if (data.message) {
         message.textContent = data.message;
         return;
@@ -129,11 +117,9 @@ document.addEventListener("DOMContentLoaded", function () {
       data.available_slots.forEach(function (slot) {
         const el = document.createElement(canBook ? "a" : "span");
         el.textContent = slot;
-        el.className = canBook ? "btn btn-outline btn-sm" : "badge";
+        el.className = canBook ? "btn btn-outline btn-sm slot-pill-btn" : "badge";
         if (canBook) {
           el.href = bookBaseUrl + "?date=" + encodeURIComponent(selectedDate) + "&slot=" + encodeURIComponent(slot);
-          el.style.borderColor = "#b91c1c";
-          el.style.color = "#7f1d1d";
         }
         slotsContainer.appendChild(el);
       });

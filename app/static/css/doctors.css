@@ -1,0 +1,278 @@
+.page-shell {
+  padding: 36px 20px 56px;
+}
+
+.page-head {
+  margin-bottom: 24px;
+}
+
+.page-kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.page-head h1 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.page-head p {
+  color: var(--muted);
+  margin-top: 4px;
+  font-size: 0.95rem;
+}
+
+/* Filters */
+.filter-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.filter-grid label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.results-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.results-bar h2 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.results-bar span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* Doctor Cards Grid */
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.doctor-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.doctor-card:hover {
+  border-color: #fca5a5;
+  transform: translateY(-2px);
+}
+
+.doctor-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.doctor-card-top h3 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.18rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-top: 4px;
+}
+
+.doctor-spec {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.doctor-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+
+.doctor-meta-grid small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.doctor-meta-grid strong {
+  color: var(--text);
+}
+
+.doctor-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.doctor-card-actions .btn {
+  flex: 1;
+}
+
+/* Doctor Detail Layout */
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.detail-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.detail-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  padding: 18px 0;
+  margin: 18px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-stats small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.detail-stats strong {
+  color: var(--text);
+  font-size: 0.96rem;
+}
+
+.slot-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.slot-pill-btn {
+  border-radius: 999px !important;
+  border-color: var(--primary) !important;
+  color: var(--primary-dark) !important;
+  font-weight: 600;
+}
+
+.slot-pill-btn:hover {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+}
+
+/* Departments Grid */
+.departments-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.department-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.department-item:hover {
+  border-color: #fca5a5;
+  transform: translateY(-2px);
+}
+
+.department-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+}
+
+.department-icon-box .clinical-icon {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 1020px) {
+  .filter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .doctors-grid,
+  .departments-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: 24px 16px 44px;
+  }
+
+  .filter-grid,
+  .doctors-grid,
+  .departments-grid,
+  .detail-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-card-actions {
+    flex-direction: column;
+  }
+}

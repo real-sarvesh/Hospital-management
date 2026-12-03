@@ -176,9 +176,9 @@
   background: #ffffff;
 }
 
-/* Generous Whitespace Sections */
+/* Compact, Balanced Sections */
 .air-section {
-  padding: 92px 0;
+  padding: 52px 0;
 }
 
 .air-section.white-band {
@@ -191,24 +191,24 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 20px;
+  gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 42px;
+  margin-bottom: 24px;
 }
 
 .section-kicker {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--primary);
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .editorial-title {
   font-family: "Newsreader", Georgia, serif;
-  font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
   font-weight: 500;
   color: var(--text);
 }
@@ -217,17 +217,17 @@
 .dept-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 16px;
 }
 
 .dept-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 28px;
+  border-radius: 10px;
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
@@ -237,43 +237,49 @@
 }
 
 .dept-icon-box {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
   background: var(--primary-light);
   color: var(--primary);
   display: grid;
   place-items: center;
 }
 
+.dept-icon-box .clinical-icon {
+  width: 18px;
+  height: 18px;
+}
+
 .dept-card h3 {
-  font-size: 1.12rem;
+  font-size: 1rem;
   color: var(--text);
 }
 
 .dept-card p {
-  font-size: 0.92rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
   color: var(--muted);
   flex: 1;
 }
 
 .dept-card a {
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--primary);
 }
 
-/* Spacious 3-Column Consultants */
+/* Balanced 3-Column Consultants */
 .consultants-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
+  gap: 18px;
 }
 
 .consultant-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -281,12 +287,12 @@
 }
 
 .consultant-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 32px rgba(24, 24, 27, 0.07);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(24, 24, 27, 0.07);
 }
 
 .consultant-photo-wrap {
-  height: 300px;
+  height: 205px;
   background: var(--surface-alt);
   overflow: hidden;
   border-bottom: 1px solid var(--border);
@@ -301,46 +307,46 @@
 }
 
 .consultant-body {
-  padding: 24px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
 .consultant-dept {
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--primary);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .consultant-body h3 {
   font-family: "Newsreader", Georgia, serif;
-  font-size: 1.35rem;
+  font-size: 1.15rem;
   color: var(--text);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .consultant-spec {
   color: var(--muted);
-  font-size: 0.92rem;
-  margin-bottom: 16px;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
 }
 
 .consultant-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-top: 16px;
+  gap: 10px;
+  padding-top: 12px;
   border-top: 1px solid var(--border);
   margin-top: auto;
 }
 
 .consultant-fee {
-  font-size: 0.92rem;
+  font-size: 0.86rem;
   color: var(--muted);
 }
 
@@ -350,33 +356,33 @@
 
 /* Quiet Emergency Strip */
 .emergency-band {
-  padding: 56px 0 0;
+  padding: 36px 0 0;
 }
 
 .emergency-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-left: 4px solid var(--primary);
-  border-radius: 12px;
-  padding: 28px 32px;
+  border-radius: 10px;
+  padding: 20px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 16px;
 }
 
 .emergency-card h2 {
   font-family: "Newsreader", Georgia, serif;
-  font-size: 1.55rem;
+  font-size: 1.28rem;
   font-weight: 500;
   color: var(--text);
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .emergency-card p {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.88rem;
 }
 
 @media (max-width: 960px) {
@@ -415,6 +421,6 @@
   }
 
   .air-section {
-    padding: 64px 0;
+    padding: 36px 0;
   }
 }

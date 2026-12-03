@@ -216,14 +216,14 @@ main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 76px;
-  gap: 20px;
+  min-height: 58px;
+  gap: 16px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   color: var(--text);
 }
 
@@ -232,14 +232,14 @@ main {
 }
 
 .brand-logo {
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   display: block;
 }
 
 .brand-name {
   font-weight: 700;
-  font-size: 1.12rem;
+  font-size: 1rem;
   color: var(--text);
   letter-spacing: -0.02em;
 }
@@ -474,8 +474,8 @@ main {
   background: #18181b;
   border-top: 3px solid var(--primary);
   color: #d4d4d8;
-  padding: 40px 0 28px;
-  margin-top: 80px;
+  padding: 28px 0 20px;
+  margin-top: 52px;
 }
 
 .footer-row {

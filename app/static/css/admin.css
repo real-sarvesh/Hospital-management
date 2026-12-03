@@ -1,5 +1,5 @@
 .portal-wrap {
-  padding: 36px 20px 56px;
+  padding: 28px 20px 48px;
 }
 
 .portal-header {
@@ -7,48 +7,52 @@
   justify-content: space-between;
   align-items: flex-start;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 24px;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
 .portal-header h1 {
-  color: var(--primary-dark);
-  font-size: 1.85rem;
+  font-family: "Newsreader", Georgia, serif;
+  color: var(--text);
+  font-size: clamp(1.6rem, 2.8vw, 2rem);
+  font-weight: 500;
 }
 
 .portal-header p {
   color: var(--muted);
+  font-size: 0.94rem;
 }
 
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 14px;
-  margin-bottom: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
 }
 
 .kpi-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 18px;
+  padding: 15px 16px;
   box-shadow: var(--shadow);
 }
 
 .kpi-card strong {
   display: block;
-  font-size: 1.65rem;
-  color: var(--primary-dark);
-  line-height: 1.2;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.55rem;
+  color: var(--primary);
+  line-height: 1.15;
 }
 
 .kpi-card span {
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   color: var(--muted);
 }
 
 .portal-section {
-  margin-bottom: 28px;
+  margin-bottom: 22px;
 }
 
 .portal-section-head {
@@ -56,13 +60,15 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 14px;
 }
 
 .portal-section-head h2 {
-  color: var(--primary-dark);
-  font-size: 1.28rem;
+  font-family: "Newsreader", Georgia, serif;
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 500;
 }
 
 .filter-bar {
@@ -171,5 +177,26 @@
   .portal-grid-2,
   .form-grid-2 {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .portal-wrap {
+    padding: 22px 14px 40px;
+  }
+
+  .filter-bar {
+    width: 100%;
+  }
+
+  .filter-bar .form-control {
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .portal-table th,
+  .portal-table td {
+    padding: 9px 8px;
+    font-size: 0.85rem;
   }
 }
