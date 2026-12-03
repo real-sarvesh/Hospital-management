@@ -93,26 +93,75 @@ main {
 .navbar.navbar-floating {
   position: fixed;
   top: 16px;
-  left: 24px;
-  right: 24px;
-  max-width: 1180px;
-  margin: 0 auto;
-  border-radius: 14px;
-  background: rgba(18, 10, 12, 0.22);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: fit-content;
+  max-width: calc(100% - 28px);
+  border-radius: 999px;
+  background: rgba(16, 10, 12, 0.62);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+  padding: 0 8px 0 16px;
+}
+
+.navbar.navbar-floating .container {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
 }
 
 .navbar.navbar-floating .nav-inner {
-  min-height: 64px;
-  padding: 0 8px;
+  min-height: 48px;
+  gap: 20px;
+}
+
+.navbar.navbar-floating .brand {
+  gap: 8px;
+}
+
+.navbar.navbar-floating .brand-logo {
+  width: 24px;
+  height: 24px;
+}
+
+.navbar.navbar-floating .brand-name {
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.navbar.navbar-floating .nav-menu {
+  margin-left: 6px;
+  gap: 18px;
+}
+
+.navbar.navbar-floating .nav-links {
+  gap: 18px;
+}
+
+.navbar.navbar-floating .nav-links a {
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+
+.navbar.navbar-floating .nav-actions {
+  gap: 6px;
+}
+
+.navbar.navbar-floating .btn-sm {
+  padding: 6px 13px;
+  font-size: 0.8rem;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .navbar.navbar-floating .brand-name,
 .navbar.navbar-floating .nav-links a,
 .navbar.navbar-floating .nav-toggle {
-  color: #ffffff;
+  color: rgba(255, 255, 255, 0.94);
 }
 
 .navbar.navbar-floating .nav-links a:hover {
@@ -120,24 +169,27 @@ main {
 }
 
 .navbar.navbar-floating .nav-toggle {
-  border-color: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.92rem;
 }
 
 .navbar.navbar-floating .btn-outline {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
   color: #ffffff;
 }
 
 .navbar.navbar-floating .btn-outline:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .navbar.navbar-floating.is-scrolled {
   top: 12px;
-  background: rgba(255, 255, 255, 0.95);
-  border-color: var(--border);
-  box-shadow: 0 12px 34px rgba(24, 24, 27, 0.1);
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(24, 24, 27, 0.1);
+  box-shadow: 0 12px 34px rgba(24, 24, 27, 0.12);
 }
 
 .navbar.navbar-floating.is-scrolled .brand-name,
@@ -508,9 +560,13 @@ main {
 
   .navbar.navbar-floating .nav-menu.open {
     background: rgba(24, 24, 27, 0.95);
-    border-radius: 12px;
+    border-radius: 14px;
     border: 1px solid rgba(255, 255, 255, 0.16);
-    top: 72px;
+    top: 58px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    min-width: 260px;
   }
 
   .navbar.navbar-floating.is-scrolled .nav-menu.open {
