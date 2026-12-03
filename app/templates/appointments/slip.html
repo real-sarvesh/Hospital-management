@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Appointment Slip — MediCare Hospital{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/appointments.css') }}">{% endblock %}
+{% block content %}
+<section class="appointment-shell slip-shell">
+  <div class="slip-toolbar"><a class="appointment-back" href="{{ url_for('appointments.patient_dashboard') }}">← My appointments</a><button class="btn btn-primary" onclick="window.print()" type="button">Print slip</button></div>
+  <article class="appointment-card appointment-slip">
+    <div class="slip-brand"><span class="slip-mark">+</span><div><strong>MediCare Hospital</strong><small>Appointment confirmation</small></div><span class="status-pill status-{{ appointment.status }}">{{ appointment.status }}</span></div>
+    <div class="slip-confirm"><span>YOUR VISIT IS {{ appointment.status|upper }}</span><h1>Appointment slip</h1><p>Please bring this confirmation with you on the day of your visit.</p></div>
+    <div class="slip-details">
+      <div><small>Patient</small><strong>{{ appointment.patient_name or current_user.full_name }}</strong></div>
+      <div><small>Doctor</small><strong>{{ appointment.doctor_name }}</strong></div>
+      <div><small>Department</small><strong>{{ appointment.department }}</strong></div>
+      <div><small>Date</small><strong>{{ appointment.appointment_date }}</strong></div>
+      <div><small>Time</small><strong>{{ appointment.time_slot }}</strong></div>
+      <div><small>Reference</small><strong>{{ appointment._id }}</strong></div>
+    </div>
+    {% if appointment.reason %}<div class="slip-reason"><small>Reason for visit</small><p>{{ appointment.reason }}</p></div>{% endif %}
+    <p class="slip-footnote">If you need to make a change, visit My Appointments or contact the hospital.</p>
+  </article>
+</section>
+{% endblock %}
