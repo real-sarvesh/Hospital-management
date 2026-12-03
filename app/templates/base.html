@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}" />
   {% block extra_css %}{% endblock %}
 </head>
-<body>
-  <header class="navbar">
+<body class="{% block body_class %}{% endblock %}">
+  <header id="siteNavbar" class="navbar {% if request.endpoint == 'main.index' %}navbar-floating{% endif %}">
     <div class="container nav-inner">
       <a class="brand" href="{{ url_for('main.index') }}">
         <img class="brand-logo" src="{{ url_for('static', filename='images/starc-logo.svg') }}" alt="Starc Hospital" />
@@ -54,7 +54,7 @@
     <div class="container">
       {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
-          <div class="flash-stack">
+          <div class="flash-stack {% if request.endpoint == 'main.index' %}flash-floating{% endif %}">
             {% for category, message in messages %}
               <div class="alert alert-{{ category }}">
                 <span>{{ message }}</span>

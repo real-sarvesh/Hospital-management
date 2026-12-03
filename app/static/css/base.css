@@ -82,11 +82,82 @@ main {
 /* Navbar */
 .navbar {
   background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 60;
+  transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, top 0.28s ease;
+}
+
+.navbar.navbar-floating {
+  position: fixed;
+  top: 16px;
+  left: 24px;
+  right: 24px;
+  max-width: 1180px;
+  margin: 0 auto;
+  border-radius: 14px;
+  background: rgba(18, 10, 12, 0.22);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.navbar.navbar-floating .nav-inner {
+  min-height: 64px;
+  padding: 0 8px;
+}
+
+.navbar.navbar-floating .brand-name,
+.navbar.navbar-floating .nav-links a,
+.navbar.navbar-floating .nav-toggle {
+  color: #ffffff;
+}
+
+.navbar.navbar-floating .nav-links a:hover {
+  color: #fecaca;
+}
+
+.navbar.navbar-floating .nav-toggle {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.navbar.navbar-floating .btn-outline {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.36);
+  color: #ffffff;
+}
+
+.navbar.navbar-floating .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.navbar.navbar-floating.is-scrolled {
+  top: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  border-color: var(--border);
+  box-shadow: 0 12px 34px rgba(24, 24, 27, 0.1);
+}
+
+.navbar.navbar-floating.is-scrolled .brand-name,
+.navbar.navbar-floating.is-scrolled .nav-links a,
+.navbar.navbar-floating.is-scrolled .nav-toggle {
+  color: var(--text);
+}
+
+.navbar.navbar-floating.is-scrolled .nav-links a:hover {
+  color: var(--primary);
+}
+
+.navbar.navbar-floating.is-scrolled .nav-toggle {
+  border-color: var(--border);
+}
+
+.navbar.navbar-floating.is-scrolled .btn-outline {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
 }
 
 .nav-inner {
@@ -248,6 +319,16 @@ main {
   margin-top: 16px;
   display: grid;
   gap: 10px;
+}
+
+.flash-stack.flash-floating {
+  position: fixed;
+  top: 88px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, calc(100% - 32px));
+  margin-top: 0;
+  z-index: 55;
 }
 
 .alert {
@@ -423,6 +504,18 @@ main {
 
   .nav-menu.open {
     display: flex;
+  }
+
+  .navbar.navbar-floating .nav-menu.open {
+    background: rgba(24, 24, 27, 0.95);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    top: 72px;
+  }
+
+  .navbar.navbar-floating.is-scrolled .nav-menu.open {
+    background: var(--surface);
+    border-color: var(--border);
   }
 
   .nav-links {
