@@ -1,35 +1,17 @@
 {% extends "base.html" %}
 {% block title %}My Appointments — MediCare Hospital{% endblock %}
-
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/appointments.css') }}">{% endblock %}
 {% block content %}
-<div class="container" style="padding: 36px 20px;">
-  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;">
-    <div>
-      <h1 style="color: var(--primary-dark);">Patient Appointment Dashboard</h1>
-      <p style="color: var(--muted);">View upcoming visits, reschedule slots, or download your appointment slip.</p>
-    </div>
-    <span class="badge">Owned by Person 3 (app/appointments/)</span>
-  </div>
-
-  {% if appointments %}
-    <div style="display: grid; gap: 14px;">
-      {% for appt in appointments %}
-        <div class="card">
-          <h3>{{ appt.doctor_name }} ({{ appt.department }})</h3>
-          <p style="color: var(--muted);">
-            {{ appt.appointment_date }} at {{ appt.time_slot }} &mdash; Status: <strong>{{ appt.status }}</strong>
-          </p>
-        </div>
-      {% endfor %}
-    </div>
-  {% else %}
-    <div class="card">
-      <h3>No appointments booked yet</h3>
-      <p style="color: var(--muted); margin: 8px 0 16px;">
-        Person 3 will build the slot booking, cancellation, and rescheduling flows in <code>app/appointments/</code>.
-      </p>
-      <a class="btn btn-primary btn-sm" href="{{ url_for('doctors.list_doctors') }}">Browse Doctors</a>
-    </div>
-  {% endif %}
-</div>
+<section class="appointment-shell dashboard-shell">
+  <div class="dashboard-top"><div><span class="appointment-eyebrow">PATIENT PORTAL</span><h1>My appointments</h1><p>Keep track of your upcoming care and visit history.</p></div><a class="btn btn-primary" href="{{ url_for('appointments.book_appointment') }}">＋ Book an appointment</a></div>
+  <div class="dashboard-summary"><div><span class="summary-number">{{ upcoming|length }}</span><span>Upcoming visits</span></div><div><span class="summary-number">{{ past|length }}</span><span>Past &amp; cancelled</span></div></div>
+  <section class="appointment-section"><div class="section-title"><div><span class="appointment-eyebrow">YOUR SCHEDULE</span><h2>Upcoming</h2></div></div>
+    {% if upcoming %}<div class="appointment-list">{% for appt in upcoming %}
+      <article class="appointment-card visit-card"><div class="visit-date"><strong>{{ appt.appointment_date[8:10] }}</strong><span>{{ appt.appointment_date[5:7] }}/{{ appt.appointment_date[:4] }}</span></div><div class="visit-main"><div class="visit-title"><div><h3>{{ appt.doctor_name or 'Visit details unavailable' }}</h3><p>{{ appt.department or 'Department not recorded' }}</p></div><span class="status-pill status-{{ appt.status }}">{{ appt.status }}</span></div><div class="visit-meta"><span>◷ {{ appt.time_slot or 'Time not recorded' }}</span><span>Patient: {{ appt.patient_name or current_user.full_name }}</span></div>{% if appt.reason %}<p class="visit-reason"><strong>Reason:</strong> {{ appt.reason }}</p>{% endif %}<div class="visit-actions"><a class="btn btn-outline btn-sm" href="{{ url_for('appointments.appointment_slip', appointment_id=appt._id) }}">Appointment slip</a>{% if appt.status in ['pending', 'confirmed'] %}<a class="btn btn-outline btn-sm" href="{{ url_for('appointments.reschedule_appointment', appointment_id=appt._id) }}">Reschedule</a><form method="post" action="{{ url_for('appointments.cancel_appointment', appointment_id=appt._id) }}" onsubmit="return confirm('Cancel this appointment?')"><button class="btn btn-danger-outline btn-sm" type="submit">Cancel</button></form>{% endif %}</div></div></article>
+    {% endfor %}</div>{% else %}<div class="appointment-card empty-state"><div class="empty-icon">＋</div><h3>No upcoming appointments</h3><p>When you book a visit, it will appear here with its current status.</p><a class="btn btn-primary" href="{{ url_for('appointments.book_appointment') }}">Find a time</a></div>{% endif %}
+  </section>
+  <section class="appointment-section history-section"><div class="section-title"><div><span class="appointment-eyebrow">YOUR RECORD</span><h2>Past &amp; cancelled</h2></div></div>
+    {% if past %}<div class="appointment-list">{% for appt in past %}<article class="appointment-card history-card"><div><h3>{{ appt.doctor_name or 'Visit details unavailable' }}</h3><p>{{ appt.department or 'Department not recorded' }} · {{ appt.appointment_date }} · {{ appt.time_slot or 'Time not recorded' }}</p></div><div class="history-actions"><span class="status-pill status-{{ appt.status }}">{{ appt.status }}</span><a class="btn btn-outline btn-sm" href="{{ url_for('appointments.appointment_slip', appointment_id=appt._id) }}">View slip</a></div></article>{% endfor %}</div>{% else %}<p class="history-empty">Completed and cancelled visits will appear here.</p>{% endif %}
+  </section>
+</section>
 {% endblock %}
