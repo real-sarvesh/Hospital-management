@@ -452,11 +452,11 @@ main {
 }
 
 .doc-photo {
-  width: 58px;
-  height: 58px;
-  border-radius: 10px;
+  width: 56px;
+  height: 74px;
+  border-radius: 8px;
   object-fit: cover;
-  object-position: top center;
+  object-position: center 15%;
   border: 1px solid var(--border);
   background: var(--surface-alt);
   flex-shrink: 0;
@@ -464,9 +464,9 @@ main {
 }
 
 .doc-photo-lg {
-  width: 86px;
-  height: 86px;
-  border-radius: 12px;
+  width: 84px;
+  height: 112px;
+  border-radius: 10px;
 }
 
 /* Footer */
