@@ -70,10 +70,9 @@
   {% if doctors %}
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;">
       {% for doc in doctors %}
-        {% set parts = doc.name.replace('Dr. ', '').split() %}
         <article class="card" style="display: flex; flex-direction: column;">
           <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-            <div class="doc-avatar">{{ parts[0][0] }}{{ parts[-1][0] if parts|length > 1 else '' }}</div>
+            <img class="doc-photo" src="{{ doctor_photo_url(doc.name) }}" alt="{{ doc.name }}" />
             <div>
               <span class="badge">{{ doc.department }}</span>
               <h3 style="margin-top: 4px; font-size: 1.08rem; color: var(--primary-dark);">{{ doc.name }}</h3>

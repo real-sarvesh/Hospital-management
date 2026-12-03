@@ -5,7 +5,15 @@
 {% block content %}
 <div class="container" style="padding: 40px 20px;">
   <h1 style="color: var(--primary-dark); margin-bottom: 8px;">Emergency &amp; Campus Information</h1>
-  <p style="color: var(--muted); margin-bottom: 24px;">Reach Starc Hospital's 24/7 emergency desk, ambulance dispatch, or outpatient reception.</p>
+  <p style="color: var(--muted); margin-bottom: 20px;">Reach Starc Hospital's 24/7 emergency desk, ambulance dispatch, or outpatient reception.</p>
+
+  <div class="card" style="padding: 0; overflow: hidden; margin-bottom: 24px;">
+    <img
+      src="{{ url_for('static', filename='images/hospital-atrium.jpg') }}"
+      alt="Starc Hospital Building Entrance"
+      style="width: 100%; max-height: 280px; object-fit: cover; display: block;"
+    />
+  </div>
 
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
     <div class="card">

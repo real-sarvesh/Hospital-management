@@ -50,45 +50,25 @@
       </div>
     </div>
 
-    <aside class="hero-side-card">
-      <h2>Patient &amp; OPD Desk</h2>
-      <div class="info-list">
-        <div class="info-row">
-          {{ ui_icon('clock') }}
-          <div>
-            <strong>Outpatient Timings</strong>
-            <span>Mon–Sat: 8:00 AM – 8:00 PM &bull; Sun: Urgent OPD</span>
-          </div>
+    <aside class="hero-media-card">
+      <img
+        class="hero-campus-img"
+        src="{{ url_for('static', filename='images/hospital-atrium.jpg') }}"
+        alt="Starc Hospital Main Campus and Glass Atrium"
+      />
+      <div class="hero-media-caption">
+        <div>
+          <strong>{{ stats.doctors }}+ Specialists</strong>
+          <span>Across {{ stats.departments }} clinical departments</span>
         </div>
-        <div class="info-row">
-          {{ ui_icon('phone') }}
-          <div>
-            <strong>24/7 Emergency &amp; Trauma</strong>
-            <span>+91 1800-102-2400 &bull; Ambulance 108</span>
-          </div>
-        </div>
-        <div class="info-row">
-          {{ ui_icon('building') }}
-          <div>
-            <strong>Main Campus Reception</strong>
-            <span>42 Health Avenue, Sector 7 (Basement Parking)</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-metrics">
-        <div class="metric-item">
-          <strong>{{ stats.doctors }}</strong>
-          <span>Active Specialists</span>
-        </div>
-        <div class="metric-item">
-          <strong>{{ stats.departments }}</strong>
-          <span>Clinical Departments</span>
+        <div>
+          <strong>24/7 Emergency</strong>
+          <span>OPD Mon–Sat &bull; 8 AM – 8 PM</span>
         </div>
       </div>
 
       {% if not db_ok %}
-        <p style="margin-top: 12px; font-size: 0.84rem; color: var(--warning);">
+        <p style="padding: 10px 20px; font-size: 0.84rem; color: var(--warning); border-top: 1px solid var(--border);">
           Note: Local MongoDB is offline. Start MongoDB to load live doctors and bookings.
         </p>
       {% endif %}
@@ -136,10 +116,9 @@
 
     <div class="doctors-preview-grid">
       {% for doc in featured_doctors %}
-        {% set parts = doc.name.replace('Dr. ', '').split() %}
         <article class="card" style="display: flex; flex-direction: column;">
           <div class="doc-preview-head">
-            <div class="doc-avatar">{{ parts[0][0] }}{{ parts[-1][0] if parts|length > 1 else '' }}</div>
+            <img class="doc-photo" src="{{ doctor_photo_url(doc.name) }}" alt="{{ doc.name }}" />
             <div>
               <span class="badge">{{ doc.department }}</span>
               <h3 style="font-size: 1.04rem; margin-top: 4px;">{{ doc.name }}</h3>

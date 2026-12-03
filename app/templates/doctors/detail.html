@@ -7,12 +7,9 @@
     <a href="{{ url_for('doctors.list_doctors') }}">&larr; Back to Find Doctors</a>
   </div>
 
-  {% set parts = doctor.name.replace('Dr. ', '').split() %}
   <div class="card" style="margin-bottom: 24px;">
     <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-      <div class="doc-avatar" style="width: 60px; height: 60px; font-size: 1.2rem;">
-        {{ parts[0][0] }}{{ parts[-1][0] if parts|length > 1 else '' }}
-      </div>
+      <img class="doc-photo doc-photo-lg" src="{{ doctor_photo_url(doctor.name) }}" alt="{{ doctor.name }}" />
       <div>
         <span class="badge">{{ doctor.department }}</span>
         <h1 style="color: var(--primary-dark); font-size: 1.65rem; margin-top: 6px;">{{ doctor.name }}</h1>
@@ -135,8 +132,8 @@ document.addEventListener("DOMContentLoaded", function () {
         el.className = canBook ? "btn btn-outline btn-sm" : "badge";
         if (canBook) {
           el.href = bookBaseUrl + "?date=" + encodeURIComponent(selectedDate) + "&slot=" + encodeURIComponent(slot);
-          el.style.borderColor = "#0f6b82";
-          el.style.color = "#0b3b4c";
+          el.style.borderColor = "#b91c1c";
+          el.style.color = "#7f1d1d";
         }
         slotsContainer.appendChild(el);
       });

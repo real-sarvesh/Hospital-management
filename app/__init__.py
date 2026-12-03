@@ -1,10 +1,25 @@
-from flask import Flask, session
+from flask import Flask, session, url_for
 from bson import ObjectId
 from bson.errors import InvalidId
 from pymongo.errors import PyMongoError
 
 from app.config import Config
 from app.db import ensure_indexes, get_db
+
+FEMALE_DOCTOR_FIRST_NAMES = {
+    "meera", "priya", "kavita", "sneha", "anjali", "neha", "ritu", "pooja",
+    "divya", "nandini", "shreya", "tanvi", "aisha", "shalini", "pallavi",
+    "neelam", "rekha", "swati", "lata", "simran", "priyanka", "aditi", "ananya",
+}
+
+
+def doctor_photo_url(doctor_name: str) -> str:
+    """Return a matching realistic portrait image path for a doctor's name."""
+    cleaned = (doctor_name or "").replace("Dr.", "").strip().lower()
+    first = cleaned.split()[0] if cleaned else ""
+    idx = (sum(ord(ch) for ch in cleaned) % 2) + 1
+    prefix = "doctor-female" if first in FEMALE_DOCTOR_FIRST_NAMES else "doctor-male"
+    return url_for("static", filename=f"images/{prefix}-{idx}.jpg")
 
 
 def create_app(config_class=Config) -> Flask:
@@ -39,5 +54,7 @@ def create_app(config_class=Config) -> Flask:
             return {"current_user": user}
         except (InvalidId, PyMongoError):
             return {"current_user": None}
+
+    app.jinja_env.globals["doctor_photo_url"] = doctor_photo_url
 
     return app
