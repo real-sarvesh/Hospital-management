@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ doctor.name }} — Admin Panel{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="container portal-wrap" style="max-width: 760px;">
+  <div style="margin-bottom: 16px;">
+    <a href="{{ url_for('admin.dashboard') }}">&larr; Back to Admin Panel</a>
+  </div>
+
+  <div class="card">
+    <h1 style="color: var(--primary-dark); margin-bottom: 18px;">Edit Doctor Profile</h1>
+    <form method="post" action="{{ url_for('admin.admin_edit_doctor', doctor_id=doctor._id) }}">
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input id="name" name="name" type="text" class="form-control" value="{{ doctor.name }}" required />
+        </div>
+        <div class="form-group">
+          <label for="department">Department *</label>
+          <select id="department" name="department" class="form-control" required>
+            {% for dept in departments %}
+              <option value="{{ dept.name }}" {% if doctor.department == dept.name %}selected{% endif %}>{{ dept.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="specialization">Specialization *</label>
+          <input id="specialization" name="specialization" type="text" class="form-control" value="{{ doctor.specialization }}" required />
+        </div>
+        <div class="form-group">
+          <label for="qualification">Qualification</label>
+          <input id="qualification" name="qualification" type="text" class="form-control" value="{{ doctor.qualification }}" />
+        </div>
+        <div class="form-group">
+          <label for="experience_years">Experience (Years)</label>
+          <input id="experience_years" name="experience_years" type="number" min="0" class="form-control" value="{{ doctor.experience_years }}" />
+        </div>
+        <div class="form-group">
+          <label for="consultation_fee">Consultation Fee (₹)</label>
+          <input id="consultation_fee" name="consultation_fee" type="number" min="0" class="form-control" value="{{ doctor.consultation_fee }}" />
+        </div>
+      </div>
+
+      <div class="form-group" style="max-width: 260px;">
+        <label for="room_number">Room Number</label>
+        <input id="room_number" name="room_number" type="text" class="form-control" value="{{ doctor.room_number }}" />
+      </div>
+
+      <div class="form-group">
+        <label>Available Days *</label>
+        <div class="days-grid">
+          {% for day in valid_days %}
+            <label class="day-chip">
+              <input type="checkbox" name="available_days" value="{{ day }}" {% if day in doctor.available_days %}checked{% endif %} />
+              <span>{{ day }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="slots">Time Slots (comma-separated HH:MM) *</label>
+        <input id="slots" name="slots" type="text" class="form-control" value="{{ doctor.slots | join(', ') }}" required />
+      </div>
+
+      <div class="form-group">
+        <label for="bio">Bio</label>
+        <textarea id="bio" name="bio" rows="3" class="form-control">{{ doctor.bio or '' }}</textarea>
+      </div>
+
+      <div class="inline-actions">
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

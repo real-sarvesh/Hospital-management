@@ -1,26 +1,272 @@
 {% extends "base.html" %}
-{% block title %}Hospital Portal — MediCare Hospital{% endblock %}
+{% block title %}Admin Dashboard — MediCare Hospital{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}" />
+{% endblock %}
 
 {% block content %}
-<div class="container" style="padding: 36px 20px;">
-  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;">
+<div class="container portal-wrap">
+  <div class="portal-header">
     <div>
-      <h1 style="color: var(--primary-dark);">{{ role | title }} Portal</h1>
-      <p style="color: var(--muted);">Protected workspace for doctors and hospital administrators.</p>
+      <h1>Hospital Admin Panel</h1>
+      <p>Manage doctors, departments, and hospital-wide appointment activity.</p>
     </div>
-    <span class="badge">Owned by Person 4 (app/admin/)</span>
+    <span class="badge">Admin</span>
   </div>
 
-  <div class="card">
-    <h3>Role-Protected Portal Active</h3>
-    <p style="color: var(--muted); margin-top: 8px;">
-      Authentication and role-guard checks are working! Person 4 can now build:
-    </p>
-    <ul style="margin: 12px 0 0 20px; color: var(--muted);">
-      <li>Doctor patient queue &amp; appointment status updates (<code>confirmed</code> / <code>completed</code> / <code>cancelled</code>)</li>
-      <li>Doctor visit notes &amp; availability updates</li>
-      <li>Admin doctor/department management &amp; daily statistics</li>
-    </ul>
+  <div class="kpi-grid">
+    <div class="kpi-card"><strong>{{ stats.active_doctors }} / {{ stats.total_doctors }}</strong><span>Active Doctors</span></div>
+    <div class="kpi-card"><strong>{{ stats.departments }}</strong><span>Departments</span></div>
+    <div class="kpi-card"><strong>{{ stats.patients }}</strong><span>Registered Patients</span></div>
+    <div class="kpi-card"><strong>{{ stats.today_appointments }}</strong><span>Today's Visits</span></div>
+    <div class="kpi-card"><strong>{{ stats.pending_appointments }}</strong><span>Pending Requests</span></div>
+    <div class="kpi-card"><strong>{{ stats.total_appointments }}</strong><span>Total Appointments</span></div>
+  </div>
+
+  <!-- Recent Appointments -->
+  <div class="portal-section card">
+    <div class="portal-section-head">
+      <h2>Recent Appointments</h2>
+      <form method="get" action="{{ url_for('admin.dashboard') }}" class="filter-bar">
+        <select name="department" class="form-control">
+          <option value="">All Departments</option>
+          {% for dept in departments %}
+            <option value="{{ dept.name }}" {% if dept_filter == dept.name %}selected{% endif %}>{{ dept.name }}</option>
+          {% endfor %}
+        </select>
+        <select name="status" class="form-control">
+          <option value="">All Statuses</option>
+          {% for s in valid_statuses %}
+            <option value="{{ s }}" {% if status_filter == s %}selected{% endif %}>{{ s | title }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+        <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline btn-sm">Reset</a>
+      </form>
+    </div>
+
+    {% if appointments %}
+      <div class="table-wrap">
+        <table class="portal-table">
+          <thead>
+            <tr>
+              <th>Date &amp; Slot</th>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Department</th>
+              <th>Status</th>
+              <th>Update</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for appt in appointments %}
+              <tr>
+                <td><strong>{{ appt.appointment_date }}</strong> · {{ appt.time_slot }}</td>
+                <td>{{ appt.patient_name or 'Patient' }}</td>
+                <td>{{ appt.doctor_name or '—' }}</td>
+                <td>{{ appt.department or '—' }}</td>
+                <td><span class="status-pill status-{{ appt.status }}">{{ appt.status }}</span></td>
+                <td>
+                  <form method="post" action="{{ url_for('admin.admin_update_appointment_status', appointment_id=appt._id) }}" class="inline-actions">
+                    <select name="status" class="form-control" style="padding: 5px 8px;">
+                      {% for s in valid_statuses %}
+                        <option value="{{ s }}" {% if appt.status == s %}selected{% endif %}>{{ s | title }}</option>
+                      {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-outline btn-sm">Save</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p style="color: var(--muted);">No appointments found for the selected filters.</p>
+    {% endif %}
+  </div>
+
+  <!-- Manage Doctors + Add Doctor -->
+  <div class="portal-grid-2 portal-section">
+    <div class="card">
+      <div class="portal-section-head">
+        <h2>Doctors ({{ doctors | length }})</h2>
+      </div>
+      <div class="table-wrap" style="max-height: 520px; overflow-y: auto;">
+        <table class="portal-table">
+          <thead>
+            <tr>
+              <th>Doctor</th>
+              <th>Department</th>
+              <th>Fee</th>
+              <th>State</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for doc in doctors %}
+              <tr>
+                <td>
+                  <strong>{{ doc.name }}</strong><br />
+                  <span style="color: var(--muted); font-size: 0.84rem;">{{ doc.specialization }}</span>
+                </td>
+                <td>{{ doc.department }}</td>
+                <td>₹{{ doc.consultation_fee }}</td>
+                <td>
+                  {% if doc.is_active %}
+                    <span class="status-pill status-confirmed">Active</span>
+                  {% else %}
+                    <span class="status-pill status-cancelled">Inactive</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <div class="inline-actions">
+                    <a href="{{ url_for('admin.admin_edit_doctor', doctor_id=doc._id) }}" class="btn btn-outline btn-sm">Edit</a>
+                    <form method="post" action="{{ url_for('admin.admin_toggle_doctor', doctor_id=doc._id) }}">
+                      <button type="submit" class="btn btn-outline btn-sm">
+                        {{ 'Deactivate' if doc.is_active else 'Activate' }}
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="portal-section-head">
+        <h2>Add New Doctor</h2>
+      </div>
+      <form method="post" action="{{ url_for('admin.admin_add_doctor') }}">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="doc_name">Full Name *</label>
+            <input id="doc_name" name="name" type="text" class="form-control" placeholder="Dr. Aditi Rao" required />
+          </div>
+          <div class="form-group">
+            <label for="doc_email">Login Email *</label>
+            <input id="doc_email" name="email" type="email" class="form-control" placeholder="aditi.rao@medicare.local" required />
+          </div>
+          <div class="form-group">
+            <label for="doc_phone">Phone *</label>
+            <input id="doc_phone" name="phone" type="tel" class="form-control" placeholder="9811199999" required />
+          </div>
+          <div class="form-group">
+            <label for="doc_pw">Initial Password *</label>
+            <input id="doc_pw" name="password" type="password" class="form-control" value="Doctor@123" minlength="6" required />
+          </div>
+          <div class="form-group">
+            <label for="doc_dept">Department *</label>
+            <select id="doc_dept" name="department" class="form-control" required>
+              {% for dept in departments %}
+                <option value="{{ dept.name }}">{{ dept.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="doc_spec">Specialization *</label>
+            <input id="doc_spec" name="specialization" type="text" class="form-control" placeholder="Consultant Physician" required />
+          </div>
+          <div class="form-group">
+            <label for="doc_qual">Qualification</label>
+            <input id="doc_qual" name="qualification" type="text" class="form-control" placeholder="MBBS, MD" />
+          </div>
+          <div class="form-group">
+            <label for="doc_exp">Experience (Years)</label>
+            <input id="doc_exp" name="experience_years" type="number" min="0" class="form-control" value="5" />
+          </div>
+          <div class="form-group">
+            <label for="doc_fee">Consultation Fee (₹)</label>
+            <input id="doc_fee" name="consultation_fee" type="number" min="0" class="form-control" value="600" />
+          </div>
+          <div class="form-group">
+            <label for="doc_room">Room Number</label>
+            <input id="doc_room" name="room_number" type="text" class="form-control" placeholder="201-A" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Available Days</label>
+          <div class="days-grid">
+            {% for day in valid_days %}
+              <label class="day-chip">
+                <input type="checkbox" name="available_days" value="{{ day }}" {% if day in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'] %}checked{% endif %} />
+                <span>{{ day }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="doc_slots">Time Slots (comma-separated HH:MM)</label>
+          <input id="doc_slots" name="slots" type="text" class="form-control" value="09:30, 10:00, 10:30, 11:00, 16:00" />
+        </div>
+
+        <div class="form-group">
+          <label for="doc_bio">Short Bio</label>
+          <textarea id="doc_bio" name="bio" rows="2" class="form-control" placeholder="Brief clinical background..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Add Doctor</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Manage Departments -->
+  <div class="portal-grid-2">
+    <div class="card">
+      <div class="portal-section-head">
+        <h2>Departments ({{ departments | length }})</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="portal-table">
+          <thead>
+            <tr>
+              <th>Department</th>
+              <th>Description</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for dept in departments %}
+              <tr>
+                <td><strong>{{ dept.icon or '🏥' }} {{ dept.name }}</strong></td>
+                <td style="color: var(--muted);">{{ dept.description }}</td>
+                <td>
+                  <form method="post" action="{{ url_for('admin.admin_delete_department', dept_id=dept._id) }}" onsubmit="return confirm('Delete {{ dept.name }}?')">
+                    <button type="submit" class="btn btn-outline btn-sm">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="portal-section-head">
+        <h2>Add Department</h2>
+      </div>
+      <form method="post" action="{{ url_for('admin.admin_add_department') }}">
+        <div class="form-group">
+          <label for="dept_name">Department Name *</label>
+          <input id="dept_name" name="name" type="text" class="form-control" placeholder="Psychiatry" required />
+        </div>
+        <div class="form-group">
+          <label for="dept_icon">Icon (Emoji)</label>
+          <input id="dept_icon" name="icon" type="text" class="form-control" value="🏥" />
+        </div>
+        <div class="form-group">
+          <label for="dept_desc">Description *</label>
+          <textarea id="dept_desc" name="description" rows="3" class="form-control" placeholder="Services covered by this department..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Department</button>
+      </form>
+    </div>
   </div>
 </div>
 {% endblock %}

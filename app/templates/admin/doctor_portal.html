@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Doctor Portal — MediCare Hospital{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="container portal-wrap">
+  <div class="portal-header">
+    <div>
+      <h1>Doctor Portal</h1>
+      {% if doctor %}
+        <p>{{ doctor.name }} &bull; {{ doctor.department }} &bull; Room {{ doctor.room_number }}</p>
+      {% else %}
+        <p>Manage your patient queue and consultation availability.</p>
+      {% endif %}
+    </div>
+    <span class="badge">Doctor</span>
+  </div>
+
+  {% if doctor %}
+    <div class="kpi-grid">
+      <div class="kpi-card"><strong>{{ stats.today }}</strong><span>Today's Visits</span></div>
+      <div class="kpi-card"><strong>{{ stats.pending }}</strong><span>Pending</span></div>
+      <div class="kpi-card"><strong>{{ stats.confirmed }}</strong><span>Confirmed</span></div>
+      <div class="kpi-card"><strong>{{ stats.completed }}</strong><span>Completed</span></div>
+      <div class="kpi-card"><strong>{{ stats.total }}</strong><span>Total Appointments</span></div>
+    </div>
+
+    <div class="portal-section card">
+      <div class="portal-section-head">
+        <h2>Patient Appointment Queue</h2>
+        <form method="get" action="{{ url_for('admin.dashboard') }}" class="filter-bar">
+          <input type="date" name="date" value="{{ date_filter }}" class="form-control" />
+          <select name="status" class="form-control">
+            <option value="">All Statuses</option>
+            {% for s in valid_statuses %}
+              <option value="{{ s }}" {% if status_filter == s %}selected{% endif %}>{{ s | title }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+          <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline btn-sm">Reset</a>
+        </form>
+      </div>
+
+      {% if appointments %}
+        <div class="table-wrap">
+          <table class="portal-table">
+            <thead>
+              <tr>
+                <th>Date &amp; Time</th>
+                <th>Patient</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Update Status &amp; Visit Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for appt in appointments %}
+                <tr>
+                  <td>
+                    <strong>{{ appt.appointment_date }}</strong><br />
+                    <span style="color: var(--muted);">{{ appt.time_slot }}</span>
+                  </td>
+                  <td>{{ appt.patient_name or 'Patient' }}</td>
+                  <td>{{ appt.reason or '—' }}</td>
+                  <td><span class="status-pill status-{{ appt.status }}">{{ appt.status }}</span></td>
+                  <td>
+                    <form method="post" action="{{ url_for('admin.doctor_update_appointment', appointment_id=appt._id) }}">
+                      <div class="inline-actions" style="margin-bottom: 8px;">
+                        <select name="status" class="form-control" style="padding: 6px 10px;">
+                          {% for s in valid_statuses %}
+                            <option value="{{ s }}" {% if appt.status == s %}selected{% endif %}>{{ s | title }}</option>
+                          {% endfor %}
+                        </select>
+                        <button type="submit" class="btn btn-primary btn-sm">Save</button>
+                      </div>
+                      <textarea name="doctor_notes" rows="2" maxlength="1000" class="form-control" placeholder="Add prescription summary or visit notes...">{{ appt.doctor_notes or '' }}</textarea>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p style="color: var(--muted);">No appointments match the selected filters.</p>
+      {% endif %}
+    </div>
+
+    <div class="portal-section card">
+      <div class="portal-section-head">
+        <h2>My Availability &amp; Fee Settings</h2>
+      </div>
+      <form method="post" action="{{ url_for('admin.doctor_update_availability') }}">
+        <div class="form-group">
+          <label>Available Days</label>
+          <div class="days-grid">
+            {% for day in valid_days %}
+              <label class="day-chip">
+                <input type="checkbox" name="available_days" value="{{ day }}" {% if day in doctor.available_days %}checked{% endif %} />
+                <span>{{ day }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="slots">Time Slots (comma-separated HH:MM)</label>
+            <input id="slots" name="slots" type="text" class="form-control" value="{{ doctor.slots | join(', ') }}" required />
+          </div>
+          <div class="form-group">
+            <label for="consultation_fee">Consultation Fee (₹)</label>
+            <input id="consultation_fee" name="consultation_fee" type="number" min="0" class="form-control" value="{{ doctor.consultation_fee }}" required />
+          </div>
+        </div>
+
+        <div class="form-group" style="max-width: 260px;">
+          <label for="room_number">Clinic Room</label>
+          <input id="room_number" name="room_number" type="text" class="form-control" value="{{ doctor.room_number }}" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Schedule</button>
+      </form>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

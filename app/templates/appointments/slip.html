@@ -16,6 +16,7 @@
       <div><small>Reference</small><strong>{{ appointment._id }}</strong></div>
     </div>
     {% if appointment.reason %}<div class="slip-reason"><small>Reason for visit</small><p>{{ appointment.reason }}</p></div>{% endif %}
+    {% if appointment.doctor_notes %}<div class="slip-reason" style="padding-top: 0;"><small>Doctor notes</small><p>{{ appointment.doctor_notes }}</p></div>{% endif %}
     <p class="slip-footnote">If you need to make a change, visit My Appointments or contact the hospital.</p>
   </article>
 </section>

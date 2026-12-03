@@ -59,13 +59,18 @@ def patient_dashboard():
 @appointments_bp.route("/book/<doctor_id>", methods=["GET", "POST"])
 @role_required("patient")
 def book_appointment(doctor_id=None):
-    db = get_db()
-    doctors = list(db.doctors.find({"is_active": True}).sort("name", 1))
+    try:
+        db = get_db()
+        doctors = list(db.doctors.find({"is_active": True}).sort("name", 1))
+    except PyMongoError:
+        flash("Unable to load doctors right now. Please try again shortly.", "danger")
+        return redirect(url_for("appointments.patient_dashboard"))
+
     selected_doctor = None
     if doctor_id:
         try:
             selected_doctor = db.doctors.find_one({"_id": ObjectId(doctor_id), "is_active": True})
-        except InvalidId:
+        except (InvalidId, PyMongoError):
             selected_doctor = None
         if not selected_doctor:
             flash("Please choose an active doctor.", "warning")

@@ -70,6 +70,17 @@
             {% endfor %}
         </div>
 
+        {% if not current_user or current_user.role == 'patient' %}
+        <div style="margin-top: 22px;">
+            <a
+                href="{{ url_for('appointments.book_appointment', doctor_id=doctor._id) }}"
+                class="btn btn-primary"
+            >
+                Book Appointment with {{ doctor.name }}
+            </a>
+        </div>
+        {% endif %}
+
     </div>
 
     <!-- AVAILABILITY CHECKER -->
