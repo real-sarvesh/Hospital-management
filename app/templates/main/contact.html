@@ -1,9 +1,46 @@
 {% extends "base.html" %}
 {% from "macros/icons.html" import ui_icon %}
 {% block title %}Emergency &amp; Contact — Starc Hospital{% endblock %}
+{% block extra_css %}
+<style>
+  .contact-shell {
+    padding: 32px 20px 56px;
+  }
+  .contact-hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 20px;
+    align-items: stretch;
+    margin-bottom: 20px;
+  }
+  .contact-photo-card {
+    padding: 0;
+    overflow: hidden;
+  }
+  .contact-photo-card img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  .contact-lower-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 820px) {
+    .contact-hero-grid,
+    .contact-lower-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+{% endblock %}
 
 {% block content %}
-<div class="container" style="padding: 36px 20px 56px;">
+<div class="container contact-shell">
   <div style="margin-bottom: 22px;">
     <span style="display:block; font-size:0.72rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--primary); margin-bottom:6px;">
       24/7 Campus &amp; Emergency
@@ -16,23 +53,31 @@
     </p>
   </div>
 
-  <div class="card" style="padding: 0; overflow: hidden; margin-bottom: 20px;">
-    <img
-      src="{{ url_for('static', filename='images/hospital-slide-1.jpg') }}"
-      alt="Starc Hospital Building Entrance"
-      style="width: 100%; height: 240px; object-fit: cover; object-position: center 40%; display: block;"
-    />
-  </div>
-
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
-    <div class="card" style="padding: 20px;">
-      <span class="badge" style="background: var(--danger-bg); color: var(--danger); margin-bottom: 10px;">24/7 Trauma &amp; Ambulance</span>
-      <h3 style="display: flex; align-items: center; gap: 8px; font-size: 1.04rem;">{{ ui_icon('phone') }} Emergency Desk</h3>
-      <p style="margin-top: 8px; font-size: 0.92rem;"><strong>Helpline:</strong> +91 1800-102-2400</p>
-      <p style="font-size: 0.92rem;"><strong>Ambulance:</strong> 108 / +91 98200-11223</p>
-      <p style="color: var(--muted); margin-top: 6px; font-size: 0.86rem;">Gate 1, Ground Floor Emergency Wing</p>
+  <div class="contact-hero-grid">
+    <div class="card contact-photo-card">
+      <img
+        src="{{ url_for('static', filename='images/hospital-slide-1.jpg') }}"
+        alt="Starc Hospital Building Entrance"
+      />
     </div>
 
+    <div class="card" style="display: flex; flex-direction: column; justify-content: center;">
+      <span class="badge" style="background: var(--danger-bg); color: var(--danger); margin-bottom: 12px; align-self: flex-start;">24/7 Trauma &amp; Ambulance</span>
+      <h2 style="font-family: 'Newsreader', Georgia, serif; font-size: 1.4rem; font-weight: 500; display: flex; align-items: center; gap: 8px;">
+        {{ ui_icon('phone') }} Emergency Desk
+      </h2>
+      <p style="margin-top: 12px; font-size: 0.95rem;"><strong>Helpline:</strong> +91 1800-102-2400</p>
+      <p style="margin-top: 4px; font-size: 0.95rem;"><strong>Ambulance:</strong> 108 / +91 98200-11223</p>
+      <p style="color: var(--muted); margin-top: 10px; font-size: 0.9rem;">
+        Gate 1, Ground Floor Emergency Wing. Open 24 hours a day for trauma, cardiac, and urgent care.
+      </p>
+      <div style="margin-top: 18px;">
+        <a href="{{ url_for('doctors.list_doctors') }}" class="btn btn-primary btn-sm">Find OPD Doctors</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-lower-grid">
     <div class="card" style="padding: 20px;">
       <span class="badge" style="margin-bottom: 10px;">OPD &amp; Appointments</span>
       <h3 style="display: flex; align-items: center; gap: 8px; font-size: 1.04rem;">{{ ui_icon('clock') }} Reception Hours</h3>
@@ -46,7 +91,7 @@
       <h3 style="display: flex; align-items: center; gap: 8px; font-size: 1.04rem;">{{ ui_icon('map') }} Starc Hospital</h3>
       <p style="margin-top: 8px; font-size: 0.92rem;">42 Health Avenue, Sector 7</p>
       <p style="font-size: 0.92rem;">Email: care@starchospital.in</p>
-      <p style="color: var(--muted); margin-top: 6px; font-size: 0.86rem;">Basement parking available for patients.</p>
+      <p style="color: var(--muted); margin-top: 6px; font-size: 0.86rem;">Basement parking available for patients and visitors.</p>
     </div>
   </div>
 </div>
