@@ -315,7 +315,7 @@ main {
 
 .btn-outline:hover {
   background: var(--surface-alt);
-  border-color: #c4d3de;
+  border-color: #d4d4d8;
 }
 
 .btn-danger {
@@ -559,14 +559,14 @@ main {
   }
 
   .navbar.navbar-floating .nav-menu.open {
-    background: rgba(24, 24, 27, 0.95);
+    background: rgba(24, 24, 27, 0.96);
     border-radius: 14px;
     border: 1px solid rgba(255, 255, 255, 0.16);
     top: 58px;
     left: 50%;
     right: auto;
     transform: translateX(-50%);
-    min-width: 260px;
+    width: min(290px, calc(100vw - 28px));
   }
 
   .navbar.navbar-floating.is-scrolled .nav-menu.open {

@@ -101,6 +101,10 @@
   vertical-align: top;
 }
 
+.portal-table td form.queue-update-form {
+  min-width: 240px;
+}
+
 .portal-table th {
   color: var(--muted);
   font-size: 0.82rem;

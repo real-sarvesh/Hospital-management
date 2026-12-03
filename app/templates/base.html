@@ -32,7 +32,7 @@
               <li><a href="{{ url_for('admin.dashboard') }}">{{ 'Doctor Portal' if current_user.role == 'doctor' else 'Admin Panel' }}</a></li>
             {% endif %}
           {% endif %}
-          <li><a href="{{ url_for('main.contact') }}">Emergency &amp; Contact</a></li>
+          <li><a href="{{ url_for('main.contact') }}">Contact</a></li>
         </ul>
 
         <div class="nav-actions">

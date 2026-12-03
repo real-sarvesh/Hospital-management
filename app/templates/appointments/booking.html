@@ -33,7 +33,7 @@
   const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
   dateInput.min = today.toISOString().slice(0, 10);
   async function loadSlots() {
-    const doctorId = doctorSelect ? doctorSelect.value : {{ doctor._id|string|tojson }};
+    const doctorId = doctorSelect ? doctorSelect.value : {{ (doctor._id|string if doctor else '')|tojson }};
     slotSelect.innerHTML = '<option value="">Loading times…</option>';
     if (!doctorId || !dateInput.value) { slotSelect.innerHTML = '<option value="">Choose a doctor and date</option>'; return; }
     try {
