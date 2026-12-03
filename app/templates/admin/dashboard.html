@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Admin Dashboard — MediCare Hospital{% endblock %}
+{% block title %}Admin Dashboard — Starc Hospital{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}" />
 {% endblock %}
@@ -233,7 +233,7 @@
           <tbody>
             {% for dept in departments %}
               <tr>
-                <td><strong>{{ dept.icon or '🏥' }} {{ dept.name }}</strong></td>
+                <td><strong>{{ dept.name }}</strong></td>
                 <td style="color: var(--muted);">{{ dept.description }}</td>
                 <td>
                   <form method="post" action="{{ url_for('admin.admin_delete_department', dept_id=dept._id) }}" onsubmit="return confirm('Delete {{ dept.name }}?')">
@@ -255,10 +255,6 @@
         <div class="form-group">
           <label for="dept_name">Department Name *</label>
           <input id="dept_name" name="name" type="text" class="form-control" placeholder="Psychiatry" required />
-        </div>
-        <div class="form-group">
-          <label for="dept_icon">Icon (Emoji)</label>
-          <input id="dept_icon" name="icon" type="text" class="form-control" value="🏥" />
         </div>
         <div class="form-group">
           <label for="dept_desc">Description *</label>

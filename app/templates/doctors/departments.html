@@ -1,74 +1,38 @@
-
 {% extends "base.html" %}
-{% block title %}Our Departments — MediCare Hospital{% endblock %}
+{% from "macros/icons.html" import dept_icon %}
+{% block title %}Clinical Departments — Starc Hospital{% endblock %}
 
 {% block content %}
+<div class="container" style="padding: 40px 20px;">
+  <div style="margin-bottom: 28px;">
+    <h1 style="color: var(--primary-dark);">Clinical Departments</h1>
+    <p style="color: var(--muted); margin-top: 6px;">
+      Explore specialized outpatient clinics and find the right Starc Hospital consultant.
+    </p>
+  </div>
 
-<div class="container" style="padding: 36px 20px;">
-
-    <div style="margin-bottom: 30px;">
-        <h1 style="color: var(--primary-dark);">
-            Our Medical Departments
-        </h1>
-
-        <p style="color: var(--muted); margin-top: 8px;">
-            Explore our specialized medical departments and find
-            the right doctor for your healthcare needs.
-        </p>
+  {% if departments %}
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px;">
+      {% for dept in departments %}
+        <article class="card" style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="width: 44px; height: 44px; border-radius: 10px; background: var(--primary-light); color: var(--primary-dark); display: grid; place-items: center;">
+            {{ dept_icon(dept.slug or dept.name) }}
+          </div>
+          <h2 style="font-size: 1.2rem; color: var(--primary-dark);">{{ dept.name }}</h2>
+          <p style="color: var(--muted); font-size: 0.92rem; flex: 1;">{{ dept.description }}</p>
+          <a href="{{ url_for('doctors.list_doctors', department=dept.name) }}" class="btn btn-outline btn-sm" style="align-self: flex-start; margin-top: 6px;">
+            View Specialists &rarr;
+          </a>
+        </article>
+      {% endfor %}
     </div>
-
-    {% if departments %}
-
-        <div style="
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-        ">
-
-            {% for dept in departments %}
-
-                <div class="card">
-
-                    <div style="font-size: 35px; margin-bottom: 12px;">
-                        {{ dept.icon or "🏥" }}
-                    </div>
-
-                    <h2>{{ dept.name }}</h2>
-
-                    <p style="
-                        color: var(--muted);
-                        margin-top: 10px;
-                        min-height: 55px;
-                    ">
-                        {{ dept.description }}
-                    </p>
-
-                    <a
-                        href="{{ url_for('doctors.list_doctors', department=dept.name) }}"
-                        class="btn btn-primary"
-                        style="display: inline-block; margin-top: 18px;"
-                    >
-                        View Doctors →
-                    </a>
-
-                </div>
-
-            {% endfor %}
-
-        </div>
-
-    {% else %}
-
-        <div class="card">
-            <h3>No departments available</h3>
-            <p style="color: var(--muted); margin-top: 8px;">
-                Please check your MongoDB connection and run
-                <code>python seed.py</code>.
-            </p>
-        </div>
-
-    {% endif %}
-
+  {% else %}
+    <div class="card">
+      <h3>No departments available</h3>
+      <p style="color: var(--muted); margin-top: 8px;">
+        Check your local MongoDB connection and run <code>python seed.py</code>.
+      </p>
+    </div>
+  {% endif %}
 </div>
-
 {% endblock %}

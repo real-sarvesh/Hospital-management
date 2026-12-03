@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}{% if appointment %}Reschedule{% else %}Book an Appointment{% endif %} — MediCare Hospital{% endblock %}
+{% block title %}{% if appointment %}Reschedule{% else %}Book an Appointment{% endif %} — Starc Hospital{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/appointments.css') }}">{% endblock %}
 {% block content %}
 <section class="appointment-shell">
-  <a class="appointment-back" href="{{ url_for('appointments.patient_dashboard') }}">← My appointments</a>
-  <div class="appointment-heading"><span class="appointment-eyebrow">MEDICARE HOSPITAL · PATIENT SERVICES</span>
+  <a class="appointment-back" href="{{ url_for('appointments.patient_dashboard') }}">&larr; My appointments</a>
+  <div class="appointment-heading"><span class="appointment-eyebrow">STARC HOSPITAL &middot; PATIENT SERVICES</span>
     <h1>{% if appointment %}Choose a new visit time{% else %}Book an appointment{% endif %}</h1>
     <p>Choose a specialist, date, and available time. Your visit will be saved as pending.</p>
   </div>

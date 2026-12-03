@@ -76,7 +76,14 @@ def book_appointment(doctor_id=None):
             flash("Please choose an active doctor.", "warning")
             return redirect(url_for("appointments.book_appointment"))
 
-    form = request.form if request.method == "POST" else {}
+    form = (
+        request.form
+        if request.method == "POST"
+        else {
+            "appointment_date": request.args.get("date", "").strip(),
+            "time_slot": request.args.get("slot", "").strip(),
+        }
+    )
     if request.method == "POST":
         try:
             submitted_doctor_id = request.form.get("doctor_id", "").strip() or doctor_id or ""

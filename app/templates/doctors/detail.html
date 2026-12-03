@@ -1,215 +1,149 @@
-
 {% extends "base.html" %}
-{% block title %}{{ doctor.name }} — MediCare Hospital{% endblock %}
+{% block title %}{{ doctor.name }} — Starc Hospital{% endblock %}
 
 {% block content %}
-
 <div class="container" style="padding: 36px 20px;">
+  <div style="margin-bottom: 20px;">
+    <a href="{{ url_for('doctors.list_doctors') }}">&larr; Back to Find Doctors</a>
+  </div>
 
-    <!-- PAGE HEADER -->
-    <div style="margin-bottom: 24px;">
-        <a href="{{ url_for('doctors.list_doctors') }}">
-            ← Back to Find Doctors
-        </a>
-        <h1 style="color: var(--primary-dark); margin-top: 16px;">
-            Doctor Profile
-        </h1>
-    </div>
-
-    <!-- DOCTOR INFORMATION -->
-    <div class="card" style="margin-bottom: 28px;">
-
+  {% set parts = doctor.name.replace('Dr. ', '').split() %}
+  <div class="card" style="margin-bottom: 24px;">
+    <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+      <div class="doc-avatar" style="width: 60px; height: 60px; font-size: 1.2rem;">
+        {{ parts[0][0] }}{{ parts[-1][0] if parts|length > 1 else '' }}
+      </div>
+      <div>
         <span class="badge">{{ doctor.department }}</span>
-
-        <h2 style="margin-top: 14px;">
-            {{ doctor.name }}
-        </h2>
-
-        <h3 style="color: var(--muted); font-weight: normal;">
-            {{ doctor.specialization }}
-        </h3>
-
-        <hr style="margin: 18px 0;">
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px;">
-
-            <div>
-                <strong>Qualification</strong>
-                <p>{{ doctor.qualification }}</p>
-            </div>
-
-            <div>
-                <strong>Experience</strong>
-                <p>{{ doctor.experience_years }} years</p>
-            </div>
-
-            <div>
-                <strong>Consultation Fee</strong>
-                <p>₹{{ doctor.consultation_fee }}</p>
-            </div>
-
-            <div>
-                <strong>Clinic Room</strong>
-                <p>{{ doctor.room_number }}</p>
-            </div>
-
-        </div>
-
-        <hr style="margin: 18px 0;">
-
-        <h3>About the Doctor</h3>
-        <p style="color: var(--muted); margin-top: 8px;">
-            {{ doctor.bio or "Doctor information is not available." }}
-        </p>
-
-        <h3 style="margin-top: 22px;">Available Days</h3>
-
-        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
-            {% for day in doctor.available_days %}
-                <span class="badge">{{ day }}</span>
-            {% endfor %}
-        </div>
-
-        {% if not current_user or current_user.role == 'patient' %}
-        <div style="margin-top: 22px;">
-            <a
-                href="{{ url_for('appointments.book_appointment', doctor_id=doctor._id) }}"
-                class="btn btn-primary"
-            >
-                Book Appointment with {{ doctor.name }}
-            </a>
-        </div>
-        {% endif %}
-
+        <h1 style="color: var(--primary-dark); font-size: 1.65rem; margin-top: 6px;">{{ doctor.name }}</h1>
+        <p style="color: var(--muted);">{{ doctor.specialization }}</p>
+      </div>
     </div>
 
-    <!-- AVAILABILITY CHECKER -->
-    <div class="card">
+    <hr style="margin: 18px 0; border: 0; border-top: 1px solid var(--border);" />
 
-        <h2>Check Doctor Availability</h2>
-
-        <p style="color: var(--muted); margin: 8px 0 20px;">
-            Select a date to view available consultation time slots.
-        </p>
-
-        <div style="max-width: 400px;">
-            <label for="appointment-date">
-                Select Appointment Date
-            </label>
-
-            <input
-                type="date"
-                id="appointment-date"
-                class="form-control"
-                required
-                style="width: 100%; margin-top: 8px;"
-            >
-        </div>
-
-        <div id="availability-message"
-             role="status"
-             aria-live="polite"
-             style="margin-top: 20px;">
-        </div>
-
-        <div id="available-slots"
-             style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px;">
-        </div>
-
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+      <div>
+        <strong style="font-size: 0.85rem; color: var(--muted);">Qualification</strong>
+        <p>{{ doctor.qualification }}</p>
+      </div>
+      <div>
+        <strong style="font-size: 0.85rem; color: var(--muted);">Experience</strong>
+        <p>{{ doctor.experience_years }} years</p>
+      </div>
+      <div>
+        <strong style="font-size: 0.85rem; color: var(--muted);">Consultation Fee</strong>
+        <p>₹{{ doctor.consultation_fee }}</p>
+      </div>
+      <div>
+        <strong style="font-size: 0.85rem; color: var(--muted);">OPD Clinic Room</strong>
+        <p>{{ doctor.room_number }}</p>
+      </div>
     </div>
 
+    <hr style="margin: 18px 0; border: 0; border-top: 1px solid var(--border);" />
+
+    <h3 style="font-size: 1.02rem; color: var(--primary-dark);">Clinical Profile</h3>
+    <p style="color: var(--muted); margin-top: 6px;">
+      {{ doctor.bio or "Consultant at Starc Hospital Outpatient Services." }}
+    </p>
+
+    <h3 style="font-size: 1.02rem; color: var(--primary-dark); margin-top: 18px;">OPD Schedule Days</h3>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
+      {% for day in doctor.available_days %}
+        <span class="badge">{{ day }}</span>
+      {% endfor %}
+    </div>
+
+    {% if not current_user or current_user.role == 'patient' %}
+      <div style="margin-top: 22px;">
+        <a href="{{ url_for('appointments.book_appointment', doctor_id=doctor._id) }}" class="btn btn-primary">
+          Book Appointment with {{ doctor.name }}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2 style="color: var(--primary-dark); font-size: 1.3rem;">Live OPD Slot Availability</h2>
+    <p style="color: var(--muted); margin: 6px 0 18px;">
+      Select a date to view open slots. Click any available time slot to continue straight to booking.
+    </p>
+
+    <div style="max-width: 340px;">
+      <label for="appointment-date" style="display:block; font-weight:600; font-size:0.9rem;">Select Appointment Date</label>
+      <input type="date" id="appointment-date" class="form-control" required style="margin-top: 8px;" />
+    </div>
+
+    <div id="availability-message" role="status" aria-live="polite" style="margin-top: 18px; color: var(--muted); font-weight: 500;"></div>
+    <div id="available-slots" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;"></div>
+  </div>
 </div>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
+  const dateInput = document.getElementById("appointment-date");
+  const message = document.getElementById("availability-message");
+  const slotsContainer = document.getElementById("available-slots");
 
-    const dateInput = document.getElementById("appointment-date");
-    const message = document.getElementById("availability-message");
-    const slotsContainer = document.getElementById("available-slots");
+  const availabilityUrl = {{ url_for('doctors.doctor_availability', doctor_id=doctor._id)|tojson }};
+  const bookBaseUrl = {{ url_for('appointments.book_appointment', doctor_id=doctor._id)|tojson }};
+  const canBook = {{ (not current_user or current_user.role == 'patient')|tojson }};
 
-    const availabilityUrl =
-        {{ url_for('doctors.doctor_availability', doctor_id=doctor._id)|tojson }};
+  const today = new Date();
+  const localToday = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+  ].join("-");
+  dateInput.min = localToday;
 
-    // Prevent selecting past dates
-    const today = new Date();
-    const localToday = [
-        today.getFullYear(),
-        String(today.getMonth() + 1).padStart(2, "0"),
-        String(today.getDate()).padStart(2, "0")
-    ].join("-");
+  dateInput.addEventListener("change", async function () {
+    const selectedDate = dateInput.value;
+    slotsContainer.innerHTML = "";
+    message.textContent = "";
 
-    dateInput.min = localToday;
+    if (!selectedDate) return;
+    if (selectedDate < localToday) {
+      message.textContent = "Please select today or a future date.";
+      return;
+    }
 
-    dateInput.addEventListener("change", async function () {
+    message.textContent = "Checking open OPD slots...";
 
-        const selectedDate = dateInput.value;
+    try {
+      const response = await fetch(availabilityUrl + "?date=" + encodeURIComponent(selectedDate));
+      const data = await response.json();
 
-        slotsContainer.innerHTML = "";
-        message.textContent = "";
+      if (!response.ok) {
+        throw new Error(data.error || "Unable to fetch availability.");
+      }
+      if (data.message) {
+        message.textContent = data.message;
+        return;
+      }
+      if (!data.available_slots || data.available_slots.length === 0) {
+        message.textContent = "No open slots remaining for this date.";
+        return;
+      }
 
-        if (!selectedDate) {
-            return;
+      message.textContent = data.available_slots.length + " open slot(s) on " + selectedDate + ":";
+
+      data.available_slots.forEach(function (slot) {
+        const el = document.createElement(canBook ? "a" : "span");
+        el.textContent = slot;
+        el.className = canBook ? "btn btn-outline btn-sm" : "badge";
+        if (canBook) {
+          el.href = bookBaseUrl + "?date=" + encodeURIComponent(selectedDate) + "&slot=" + encodeURIComponent(slot);
+          el.style.borderColor = "#0f6b82";
+          el.style.color = "#0b3b4c";
         }
-
-        if (selectedDate < localToday) {
-            message.textContent = "Please select today or a future date.";
-            return;
-        }
-
-        message.textContent = "Checking available time slots...";
-
-        try {
-
-            const response = await fetch(
-                availabilityUrl + "?date=" + encodeURIComponent(selectedDate)
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.error || "Unable to fetch availability.");
-            }
-
-            if (data.message) {
-                message.textContent = data.message;
-                return;
-            }
-
-            if (!data.available_slots || data.available_slots.length === 0) {
-                message.textContent =
-                    "No available slots for this date.";
-                return;
-            }
-
-            message.textContent =
-                data.available_slots.length + " available time slot(s):";
-
-            data.available_slots.forEach(function (slot) {
-
-                const slotElement = document.createElement("span");
-
-                slotElement.textContent = slot;
-
-                slotElement.style.padding = "10px 18px";
-                slotElement.style.border = "1px solid #16a34a";
-                slotElement.style.borderRadius = "8px";
-                slotElement.style.color = "#15803d";
-                slotElement.style.background = "#f0fdf4";
-                slotElement.style.fontWeight = "600";
-
-                slotsContainer.appendChild(slotElement);
-
-            });
-
-        } catch (error) {
-
-            message.textContent = error.message;
-
-        }
-
-    });
-
+        slotsContainer.appendChild(el);
+      });
+    } catch (error) {
+      message.textContent = error.message;
+    }
+  });
 });
 </script>
-
 {% endblock %}

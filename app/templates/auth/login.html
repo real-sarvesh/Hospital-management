@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Login — MediCare Hospital{% endblock %}
+{% block title %}Patient &amp; Staff Portal — Starc Hospital{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}" />
 {% endblock %}
@@ -33,12 +33,14 @@
       <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
     </form>
 
-    <div class="demo-box">
-      <strong>Seeded Demo Accounts</strong> (after running <code>python seed.py</code>):<br />
-      Patient: <code>patient@medicare.local</code> / <code>Patient@123</code><br />
-      Doctor: <code>aarav.mehta@medicare.local</code> / <code>Doctor@123</code><br />
-      Admin: <code>admin@medicare.local</code> / <code>Admin@123</code>
-    </div>
+    <details class="demo-box" style="cursor: pointer;">
+      <summary style="font-weight: 600;">Portal Demo Credentials</summary>
+      <div style="margin-top: 8px; line-height: 1.7;">
+        Patient: <code>patient@medicare.local</code> / <code>Patient@123</code><br />
+        Doctor: <code>aarav.mehta@medicare.local</code> / <code>Doctor@123</code><br />
+        Admin: <code>admin@medicare.local</code> / <code>Admin@123</code>
+      </div>
+    </details>
 
     <div class="auth-footer">
       New patient? <a href="{{ url_for('auth.register') }}">Create an account</a>

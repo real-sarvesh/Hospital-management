@@ -1,34 +1,35 @@
 {% extends "base.html" %}
-{% block title %}Emergency &amp; Contact — MediCare Hospital{% endblock %}
+{% from "macros/icons.html" import ui_icon %}
+{% block title %}Emergency &amp; Contact — Starc Hospital{% endblock %}
 
 {% block content %}
 <div class="container" style="padding: 40px 20px;">
-  <h1 style="color: var(--primary-dark); margin-bottom: 8px;">Emergency &amp; Hospital Contact</h1>
-  <p style="color: var(--muted); margin-bottom: 24px;">Reach our 24/7 emergency desk, ambulance dispatch, or OPD reception.</p>
+  <h1 style="color: var(--primary-dark); margin-bottom: 8px;">Emergency &amp; Campus Information</h1>
+  <p style="color: var(--muted); margin-bottom: 24px;">Reach Starc Hospital's 24/7 emergency desk, ambulance dispatch, or outpatient reception.</p>
 
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
     <div class="card">
-      <span class="badge" style="background: var(--danger-bg); color: var(--danger); margin-bottom: 10px;">24/7 Trauma &amp; Ambulance</span>
-      <h3>Emergency Desk</h3>
-      <p style="margin-top: 8px;"><strong>Helpline:</strong> +91 1800-102-2400</p>
+      <span class="badge" style="background: var(--danger-bg); color: var(--danger); margin-bottom: 12px;">24/7 Trauma &amp; Ambulance</span>
+      <h3 style="display: flex; align-items: center; gap: 8px;">{{ ui_icon('phone') }} Emergency Desk</h3>
+      <p style="margin-top: 10px;"><strong>Helpline:</strong> +91 1800-102-2400</p>
       <p><strong>Ambulance:</strong> 108 / +91 98200-11223</p>
       <p style="color: var(--muted); margin-top: 8px;">Gate 1, Ground Floor Emergency Wing</p>
     </div>
 
     <div class="card">
-      <span class="badge" style="margin-bottom: 10px;">OPD &amp; Appointments</span>
-      <h3>Reception Hours</h3>
-      <p style="margin-top: 8px;"><strong>Mon – Sat:</strong> 8:00 AM – 8:00 PM</p>
+      <span class="badge" style="margin-bottom: 12px;">OPD &amp; Appointments</span>
+      <h3 style="display: flex; align-items: center; gap: 8px;">{{ ui_icon('clock') }} Reception Hours</h3>
+      <p style="margin-top: 10px;"><strong>Mon – Sat:</strong> 8:00 AM – 8:00 PM</p>
       <p><strong>Sunday:</strong> 9:00 AM – 1:00 PM (Urgent OPD)</p>
       <p style="color: var(--muted); margin-top: 8px;">Phone: +91 22-4090-5500</p>
     </div>
 
     <div class="card">
-      <span class="badge" style="margin-bottom: 10px;">Campus Address</span>
-      <h3>Main Hospital Building</h3>
-      <p style="margin-top: 8px;">42 Health Avenue, Sector 7</p>
-      <p>Email: care@medicare.local</p>
-      <p style="color: var(--muted); margin-top: 8px;">Basement parking available for patients.</p>
+      <span class="badge" style="margin-bottom: 12px;">Campus Address</span>
+      <h3 style="display: flex; align-items: center; gap: 8px;">{{ ui_icon('map') }} Starc Hospital</h3>
+      <p style="margin-top: 10px;">42 Health Avenue, Sector 7</p>
+      <p>Email: care@starchospital.in</p>
+      <p style="color: var(--muted); margin-top: 8px;">Basement parking available for patients and visitors.</p>
     </div>
   </div>
 </div>

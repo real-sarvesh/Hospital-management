@@ -76,7 +76,7 @@ def register():
             result = db.users.insert_one(user_doc)
             session["user_id"] = str(result.inserted_id)
             session["role"] = "patient"
-            flash(f"Welcome to MediCare Hospital, {full_name}!", "success")
+            flash(f"Welcome to Starc Hospital, {full_name}!", "success")
             return redirect(url_for("appointments.patient_dashboard"))
         except DuplicateKeyError:
             flash("An account with this email already exists. Please log in.", "warning")

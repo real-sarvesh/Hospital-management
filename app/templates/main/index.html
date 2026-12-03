@@ -1,54 +1,98 @@
 {% extends "base.html" %}
-{% block title %}MediCare Hospital — Book Doctor Appointments Online{% endblock %}
+{% from "macros/icons.html" import dept_icon, ui_icon %}
+{% block title %}Starc Hospital — Multispecialty Care &amp; Doctor Appointments{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}" />
 {% endblock %}
 
 {% block content %}
-<section class="hero">
-  <div class="container hero-grid">
+<section class="hero-editorial">
+  <div class="container hero-layout">
     <div>
-      <span class="hero-tag">24/7 Multi-Specialty Hospital</span>
-      <h1>Book Trusted Doctors Without Waiting in Line</h1>
-      <p>
-        Search specialists across Cardiology, Orthopedics, Pediatrics, Neurology, and more.
-        Check real-time slot availability and manage your hospital visits in one place.
+      <span class="hero-kicker">
+        {{ ui_icon('shield') }}
+        <span>Starc Hospital &amp; Medical Centre &bull; Sector 7</span>
+      </span>
+      <h1>Trusted Multispecialty Care, Scheduled Around Your Day</h1>
+      <p class="hero-lead">
+        Find board-certified specialists across {{ stats.departments }} clinical departments, check live
+        outpatient availability, and confirm your hospital appointment without waiting in queue.
       </p>
-      <div class="hero-cta">
-        <a class="btn btn-light" href="{{ url_for('doctors.list_doctors') }}">Find a Doctor</a>
-        {% if current_user %}
-          <a class="btn btn-outline btn-ghost" href="{{ url_for('appointments.patient_dashboard') }}">Go to Dashboard</a>
-        {% else %}
-          <a class="btn btn-outline btn-ghost" href="{{ url_for('auth.register') }}">Create Patient Account</a>
-        {% endif %}
+
+      <div class="hero-search-box">
+        <form method="get" action="{{ url_for('doctors.list_doctors') }}" class="hero-search-form">
+          <div class="hero-search-input">
+            {{ ui_icon('search') }}
+            <input
+              type="text"
+              name="search"
+              class="form-control"
+              placeholder="Search doctor name (e.g. Dr. Mehta)"
+              aria-label="Search doctor name"
+            />
+          </div>
+          <select name="department" class="form-control" aria-label="Select department">
+            <option value="">All Departments</option>
+            {% for dept in all_departments %}
+              <option value="{{ dept.name }}">{{ dept.name }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="btn btn-primary">Find Doctors</button>
+        </form>
+
+        <div class="quick-specialties">
+          <span>Common searches:</span>
+          <a class="quick-chip" href="{{ url_for('doctors.list_doctors', department='Cardiology') }}">Cardiology</a>
+          <a class="quick-chip" href="{{ url_for('doctors.list_doctors', department='Orthopedics') }}">Orthopedics</a>
+          <a class="quick-chip" href="{{ url_for('doctors.list_doctors', department='Pediatrics') }}">Pediatrics</a>
+          <a class="quick-chip" href="{{ url_for('doctors.list_doctors', department='General Medicine') }}">General Medicine</a>
+        </div>
       </div>
     </div>
 
-    <div class="hero-panel">
-      <h3>Hospital at a Glance</h3>
-      <p style="margin-bottom: 12px;">
-        Walk-in &amp; online OPD slots open daily. Emergency trauma unit operates round the clock.
-      </p>
-      <div class="stats-row">
-        <div class="stat-box">
-          <strong>{{ stats.doctors }}+</strong>
-          <span>Specialists</span>
+    <aside class="hero-side-card">
+      <h2>Patient &amp; OPD Desk</h2>
+      <div class="info-list">
+        <div class="info-row">
+          {{ ui_icon('clock') }}
+          <div>
+            <strong>Outpatient Timings</strong>
+            <span>Mon–Sat: 8:00 AM – 8:00 PM &bull; Sun: Urgent OPD</span>
+          </div>
         </div>
-        <div class="stat-box">
-          <strong>{{ stats.departments }}</strong>
-          <span>Departments</span>
+        <div class="info-row">
+          {{ ui_icon('phone') }}
+          <div>
+            <strong>24/7 Emergency &amp; Trauma</strong>
+            <span>+91 1800-102-2400 &bull; Ambulance 108</span>
+          </div>
         </div>
-        <div class="stat-box">
-          <strong>24/7</strong>
-          <span>Emergency</span>
+        <div class="info-row">
+          {{ ui_icon('building') }}
+          <div>
+            <strong>Main Campus Reception</strong>
+            <span>42 Health Avenue, Sector 7 (Basement Parking)</span>
+          </div>
         </div>
       </div>
+
+      <div class="hero-metrics">
+        <div class="metric-item">
+          <strong>{{ stats.doctors }}</strong>
+          <span>Active Specialists</span>
+        </div>
+        <div class="metric-item">
+          <strong>{{ stats.departments }}</strong>
+          <span>Clinical Departments</span>
+        </div>
+      </div>
+
       {% if not db_ok %}
-        <p style="margin-top: 14px; font-size: 0.84rem; color: #fde68a;">
-          Note: Local MongoDB is currently offline. Start MongoDB and run <code>python seed.py</code> to enable login &amp; live doctor data.
+        <p style="margin-top: 12px; font-size: 0.84rem; color: var(--warning);">
+          Note: Local MongoDB is offline. Start MongoDB to load live doctors and bookings.
         </p>
       {% endif %}
-    </div>
+    </aside>
   </div>
 </section>
 
@@ -56,20 +100,22 @@
   <div class="container">
     <div class="section-header">
       <div>
-        <h2>Medical Departments</h2>
-        <p>Choose a specialty to browse qualified doctors and consultation hours.</p>
+        <h2>Clinical Departments</h2>
+        <p>Direct access to specialized outpatient clinics and diagnostic care.</p>
       </div>
-      <a class="btn btn-outline btn-sm" href="{{ url_for('doctors.list_doctors') }}">View All Doctors</a>
+      <a class="btn btn-outline btn-sm" href="{{ url_for('doctors.list_departments') }}">View All {{ stats.departments }} Departments</a>
     </div>
 
     <div class="dept-grid">
       {% for dept in departments %}
         <article class="card dept-card">
-          <div class="dept-icon">{{ dept.icon or '🏥' }}</div>
+          <div class="dept-icon-box">
+            {{ dept_icon(dept.slug or dept.name) }}
+          </div>
           <h3>{{ dept.name }}</h3>
-          <p style="color: var(--muted); font-size: 0.94rem;">{{ dept.description }}</p>
-          <a href="{{ url_for('doctors.list_doctors', department=dept.name) }}" style="font-weight: 600; font-size: 0.9rem;">
-            Browse {{ dept.name }} Doctors &rarr;
+          <p style="color: var(--muted); font-size: 0.92rem;">{{ dept.description }}</p>
+          <a href="{{ url_for('doctors.list_doctors', department=dept.name) }}" style="font-weight: 600; font-size: 0.9rem; margin-top: auto;">
+            View {{ dept.name }} Specialists &rarr;
           </a>
         </article>
       {% endfor %}
@@ -77,35 +123,101 @@
   </div>
 </section>
 
+{% if featured_doctors %}
 <section class="section">
   <div class="container">
     <div class="section-header">
       <div>
-        <h2>How Booking Works</h2>
-        <p>Four quick steps from choosing a doctor to receiving your appointment slip.</p>
+        <h2>Senior Consultants</h2>
+        <p>Check live OPD slots and book directly with our medical specialists.</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="{{ url_for('doctors.list_doctors') }}">Browse All {{ stats.doctors }} Doctors</a>
+    </div>
+
+    <div class="doctors-preview-grid">
+      {% for doc in featured_doctors %}
+        {% set parts = doc.name.replace('Dr. ', '').split() %}
+        <article class="card" style="display: flex; flex-direction: column;">
+          <div class="doc-preview-head">
+            <div class="doc-avatar">{{ parts[0][0] }}{{ parts[-1][0] if parts|length > 1 else '' }}</div>
+            <div>
+              <span class="badge">{{ doc.department }}</span>
+              <h3 style="font-size: 1.04rem; margin-top: 4px;">{{ doc.name }}</h3>
+            </div>
+          </div>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 10px;">
+            {{ doc.specialization }} &bull; {{ doc.experience_years }} yrs exp
+          </p>
+          <p style="font-size: 0.88rem;"><strong>Qualification:</strong> {{ doc.qualification }}</p>
+          <p style="font-size: 0.88rem; margin-bottom: 14px;"><strong>OPD Fee:</strong> ₹{{ doc.consultation_fee }} &bull; Room {{ doc.room_number }}</p>
+          <div style="display: flex; gap: 8px; margin-top: auto; flex-wrap: wrap;">
+            <a class="btn btn-outline btn-sm" href="{{ url_for('doctors.doctor_detail', doctor_id=doc._id) }}">Check Slots</a>
+            {% if not current_user or current_user.role == 'patient' %}
+              <a class="btn btn-primary btn-sm" href="{{ url_for('appointments.book_appointment', doctor_id=doc._id) }}">Book Visit</a>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="trust-strip">
+  <div class="container">
+    <div class="section-header" style="margin-bottom: 28px;">
+      <div>
+        <h2>Hospital Standards &amp; Facilities</h2>
+        <p>Built around safe clinical protocols, clear pricing, and coordinated outpatient care.</p>
       </div>
     </div>
 
-    <div class="steps-grid">
-      <div class="card">
-        <div class="step-num">1</div>
-        <h3>Create Account</h3>
-        <p style="color: var(--muted); font-size: 0.92rem;">Register as a patient in under a minute with your contact details.</p>
+    <div class="trust-grid">
+      <div class="trust-item">
+        {{ ui_icon('shield') }}
+        <h3>Verified Specialist Credentials</h3>
+        <p>Every consultant profile lists board qualifications, clinical room number, and exact OPD consultation fees upfront.</p>
       </div>
-      <div class="card">
-        <div class="step-num">2</div>
-        <h3>Pick a Specialist</h3>
-        <p style="color: var(--muted); font-size: 0.92rem;">Filter doctors by department, experience, and consultation fee.</p>
+      <div class="trust-item">
+        {{ ui_icon('calendar') }}
+        <h3>Real-Time OPD Slot Control</h3>
+        <p>Time slots update live when booked or cancelled so patients and reception never face double-booked appointments.</p>
       </div>
-      <div class="card">
-        <div class="step-num">3</div>
-        <h3>Select Time Slot</h3>
-        <p style="color: var(--muted); font-size: 0.92rem;">Pick a convenient date and open OPD time slot.</p>
+      <div class="trust-item">
+        {{ ui_icon('building') }}
+        <h3>24/7 Diagnostics &amp; Pharmacy</h3>
+        <p>In-house pathology, ECG, imaging, and round-the-clock emergency trauma care under one roof.</p>
       </div>
-      <div class="card">
-        <div class="step-num">4</div>
-        <h3>Visit Hospital</h3>
-        <p style="color: var(--muted); font-size: 0.92rem;">Show your appointment confirmation at the reception desk.</p>
+      <div class="trust-item">
+        {{ ui_icon('file') }}
+        <h3>Digital Slips &amp; Visit Notes</h3>
+        <p>Download printable confirmation slips and review post-consultation doctor notes right inside your patient portal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>Before Your OPD Visit</h2>
+        <p>Practical answers for patients visiting Starc Hospital.</p>
+      </div>
+    </div>
+
+    <div class="faq-grid">
+      <div class="card faq-card">
+        <h3>When should I arrive for a booked slot?</h3>
+        <p>Please arrive 15 minutes before your confirmed time slot with your printable appointment slip and a valid photo ID.</p>
+      </div>
+      <div class="card faq-card">
+        <h3>Can I reschedule or cancel my visit?</h3>
+        <p>Yes. Log in to My Appointments to reschedule to another open slot or cancel any pending or confirmed booking anytime.</p>
+      </div>
+      <div class="card faq-card">
+        <h3>What if I have an urgent emergency?</h3>
+        <p>Do not wait for an OPD slot. Call +91 1800-102-2400 or visit Gate 1, Ground Floor Emergency Wing directly—open 24/7.</p>
       </div>
     </div>
   </div>

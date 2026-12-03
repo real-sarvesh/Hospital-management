@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Appointment Slip — MediCare Hospital{% endblock %}
+{% block title %}Appointment Slip — Starc Hospital{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/appointments.css') }}">{% endblock %}
 {% block content %}
 <section class="appointment-shell slip-shell">
-  <div class="slip-toolbar"><a class="appointment-back" href="{{ url_for('appointments.patient_dashboard') }}">← My appointments</a><button class="btn btn-primary" onclick="window.print()" type="button">Print slip</button></div>
+  <div class="slip-toolbar"><a class="appointment-back" href="{{ url_for('appointments.patient_dashboard') }}">&larr; My appointments</a><button class="btn btn-primary" onclick="window.print()" type="button">Print slip</button></div>
   <article class="appointment-card appointment-slip">
-    <div class="slip-brand"><span class="slip-mark">+</span><div><strong>MediCare Hospital</strong><small>Appointment confirmation</small></div><span class="status-pill status-{{ appointment.status }}">{{ appointment.status }}</span></div>
+    <div class="slip-brand"><img class="slip-logo" src="{{ url_for('static', filename='images/starc-logo.svg') }}" alt="Starc Hospital" /><div><strong>Starc Hospital</strong><small>Outpatient Appointment Confirmation</small></div><span class="status-pill status-{{ appointment.status }}">{{ appointment.status }}</span></div>
     <div class="slip-confirm"><span>YOUR VISIT IS {{ appointment.status|upper }}</span><h1>Appointment slip</h1><p>Please bring this confirmation with you on the day of your visit.</p></div>
     <div class="slip-details">
       <div><small>Patient</small><strong>{{ appointment.patient_name or current_user.full_name }}</strong></div>

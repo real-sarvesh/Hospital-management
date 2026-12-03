@@ -1,190 +1,116 @@
-
 {% extends "base.html" %}
-{% block title %}Find Doctors — MediCare Hospital{% endblock %}
+{% block title %}Find Doctors — Starc Hospital{% endblock %}
 
 {% block content %}
 <div class="container" style="padding: 36px 20px;">
-
-  <div style="margin-bottom: 28px;">
-    <h1 style="color: var(--primary-dark);">Find a Doctor</h1>
-    <p style="color: var(--muted);">
-      Find the right specialist for your healthcare needs.
+  <div style="margin-bottom: 24px;">
+    <h1 style="color: var(--primary-dark);">Find a Specialist</h1>
+    <p style="color: var(--muted); margin-top: 4px;">
+      Filter consultants by department, consultation fee, OPD day, and experience.
     </p>
   </div>
 
   {% if not db_ok %}
-    <div class="alert alert-warning">
-      MongoDB is unavailable. Please start MongoDB and run
-      <code>python seed.py</code>.
+    <div class="alert alert-warning" style="margin-bottom: 20px;">
+      <span>Local MongoDB is offline. Start MongoDB and run <code>python seed.py</code> to load doctors.</span>
     </div>
   {% endif %}
 
-  <!-- SEARCH AND FILTERS -->
   <div class="card" style="margin-bottom: 28px;">
-    <h3 style="margin-bottom: 18px;">Search & Filter Doctors</h3>
-
-    <form method="GET" action="{{ url_for('doctors.list_doctors') }}">
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px;">
-
+    <form method="get" action="{{ url_for('doctors.list_doctors') }}">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px;">
         <div>
-          <label for="search">Doctor Name</label>
-          <input
-            type="text"
-            id="search"
-            name="search"
-            placeholder="Search doctor name"
-            value="{{ search }}"
-            class="form-control"
-          >
+          <label for="search" style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:6px;">Doctor Name</label>
+          <input type="text" id="search" name="search" placeholder="e.g. Aarav Mehta" value="{{ search }}" class="form-control" />
         </div>
 
         <div>
-          <label for="department">Department</label>
+          <label for="department" style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:6px;">Department</label>
           <select id="department" name="department" class="form-control">
             <option value="">All Departments</option>
             {% for dept in departments %}
-              <option
-                value="{{ dept.name }}"
-                {% if selected_department == dept.name %}selected{% endif %}
-              >
-                {{ dept.name }}
-              </option>
+              <option value="{{ dept.name }}" {% if selected_department == dept.name %}selected{% endif %}>{{ dept.name }}</option>
             {% endfor %}
           </select>
         </div>
 
         <div>
-          <label for="max_fee">Maximum Consultation Fee (₹)</label>
-          <input
-            type="number"
-            id="max_fee"
-            name="max_fee"
-            min="0"
-            placeholder="e.g. 700"
-            value="{{ max_fee }}"
-            class="form-control"
-          >
+          <label for="max_fee" style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:6px;">Max Fee (₹)</label>
+          <input type="number" id="max_fee" name="max_fee" min="0" placeholder="e.g. 700" value="{{ max_fee }}" class="form-control" />
         </div>
 
         <div>
-          <label for="available_day">Available Day</label>
+          <label for="available_day" style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:6px;">OPD Day</label>
           <select id="available_day" name="available_day" class="form-control">
             <option value="">Any Day</option>
             {% for day in ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] %}
-              <option value="{{ day }}"
-                {% if available_day == day %}selected{% endif %}>
-                {{ day }}
-              </option>
+              <option value="{{ day }}" {% if available_day == day %}selected{% endif %}>{{ day }}</option>
             {% endfor %}
           </select>
         </div>
 
         <div>
-          <label for="min_experience">Minimum Experience (Years)</label>
-          <input
-            type="number"
-            id="min_experience"
-            name="min_experience"
-            min="0"
-            placeholder="e.g. 5"
-            value="{{ min_experience }}"
-            class="form-control"
-          >
+          <label for="min_experience" style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:6px;">Min Experience (Yrs)</label>
+          <input type="number" id="min_experience" name="min_experience" min="0" placeholder="e.g. 5" value="{{ min_experience }}" class="form-control" />
         </div>
-
       </div>
 
-      <div style="display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap;">
-        <button type="submit" class="btn btn-primary">
-          Search Doctors
-        </button>
-
-        <a href="{{ url_for('doctors.list_doctors') }}" class="btn">
-          Clear Filters
-        </a>
+      <div style="display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap;">
+        <button type="submit" class="btn btn-primary btn-sm">Apply Filters</button>
+        <a href="{{ url_for('doctors.list_doctors') }}" class="btn btn-outline btn-sm">Clear Filters</a>
       </div>
-
     </form>
   </div>
 
-  <!-- DOCTOR RESULTS -->
-  <div style="margin-bottom: 18px;">
-    <h2>Available Doctors</h2>
-    <p style="color: var(--muted);">
-      {{ doctors|length }} doctor(s) found.
-    </p>
+  <div style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;">
+    <h2 style="color: var(--primary-dark); font-size: 1.3rem;">Available Consultants</h2>
+    <span style="color: var(--muted); font-size: 0.92rem;">{{ doctors|length }} specialist(s) matched</span>
   </div>
 
   {% if doctors %}
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px;">
-
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;">
       {% for doc in doctors %}
+        {% set parts = doc.name.replace('Dr. ', '').split() %}
+        <article class="card" style="display: flex; flex-direction: column;">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+            <div class="doc-avatar">{{ parts[0][0] }}{{ parts[-1][0] if parts|length > 1 else '' }}</div>
+            <div>
+              <span class="badge">{{ doc.department }}</span>
+              <h3 style="margin-top: 4px; font-size: 1.08rem; color: var(--primary-dark);">{{ doc.name }}</h3>
+            </div>
+          </div>
 
-        <div class="card">
-
-          <span class="badge">{{ doc.department }}</span>
-
-          <h3 style="margin-top: 12px;">{{ doc.name }}</h3>
-
-          <p style="color: var(--muted); margin: 6px 0;">
+          <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 10px;">
             {{ doc.specialization }}
           </p>
 
-          <p>
-            <strong>Qualification:</strong>
-            {{ doc.qualification }}
+          <p style="font-size: 0.88rem;"><strong>Qualification:</strong> {{ doc.qualification }}</p>
+          <p style="font-size: 0.88rem;"><strong>Experience:</strong> {{ doc.experience_years }} years &bull; Room {{ doc.room_number }}</p>
+          <p style="font-size: 0.88rem;"><strong>OPD Fee:</strong> ₹{{ doc.consultation_fee }}</p>
+          <p style="margin-top: 8px; color: var(--muted); font-size: 0.86rem;">
+            <strong>OPD Days:</strong> {{ doc.available_days | join(', ') }}
           </p>
 
-          <p>
-            <strong>Experience:</strong>
-            {{ doc.experience_years }} years
-          </p>
-
-          <p>
-            <strong>Consultation Fee:</strong>
-            ₹{{ doc.consultation_fee }}
-          </p>
-
-          <p style="margin-top: 10px; color: var(--muted);">
-            <strong>Available Days:</strong>
-            {{ doc.available_days | join(', ') }}
-          </p>
-
-          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
-            <a
-              href="{{ url_for('doctors.doctor_detail', doctor_id=doc._id) }}"
-              class="btn btn-outline btn-sm"
-            >
-              View Profile
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 16px;">
+            <a href="{{ url_for('doctors.doctor_detail', doctor_id=doc._id) }}" class="btn btn-outline btn-sm">
+              Check Slots
             </a>
             {% if not current_user or current_user.role == 'patient' %}
-              <a
-                href="{{ url_for('appointments.book_appointment', doctor_id=doc._id) }}"
-                class="btn btn-primary btn-sm"
-              >
+              <a href="{{ url_for('appointments.book_appointment', doctor_id=doc._id) }}" class="btn btn-primary btn-sm">
                 Book Appointment
               </a>
             {% endif %}
           </div>
-
-        </div>
-
+        </article>
       {% endfor %}
-
     </div>
-
   {% else %}
-
     <div class="card">
-      <h3>No doctors found</h3>
+      <h3>No specialists matched your filters</h3>
       <p style="color: var(--muted); margin-top: 8px;">
-        Try changing your search or removing some filters.
+        Try clearing one or more filters or viewing all departments.
       </p>
     </div>
-
   {% endif %}
-
 </div>
 {% endblock %}
